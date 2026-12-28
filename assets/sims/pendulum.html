@@ -1,0 +1,3684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Markers in double curly braces are filled in by the build script (Step 4).
+       The browser never sees them, because they are replaced before the file is saved. -->
+    <title>pendulum</title>
+    <style>
+        :root {
+  --a-glass: #D6EFFF;
+  --a-glassHighlight: #FFFFFF;
+  --a-glassOutline: #3B4A5A;
+  --a-water: #A5DAFF;
+  --a-waterDeep: #5FADED;
+  --a-solidFace: #B8C2CC;
+  --a-solidSide: #8D99A5;
+  --a-shadow: rgba(15, 23, 42, 0.18);
+  --a-outlineWidth: 2px;
+  --a-shadowFade: rgba(15, 23, 42, 0);
+  --a-glassHighlightFade: rgba(255, 255, 255, 0);
+  --a-solidAluminiumFace: #D5DCE4;
+  --a-solidAluminiumSide: #A9B4C0;
+  --a-solidIronFace: #556270;
+  --a-solidIronSide: #37424F;
+  --a-solidCopperFace: #D9823B;
+  --a-solidCopperSide: #A85C23;
+  --a-solidGlassFace: #B7E0DC;
+  --a-solidGlassSide: #8CC6C0;
+  --a-balanceBody: #CBD3DC;
+  --a-balanceBodySide: #9CA8B6;
+  --a-balancePan: #B4BECA;
+  --a-balanceScreen: #1B2430;
+  --a-balanceDigits: #7CF2B8;
+  --a-benchTop: #E6D8BF;
+  --a-benchFront: #CDB992;
+  --a-tapMetal: #DCE2E8;
+  --a-tapMetalSide: #9AA6B3;
+  --a-tapHandle: #1E5FA8;
+  --a-indicatorPink: rgba(226, 64, 150, 0.55);
+  --a-indicatorYellow: rgba(240, 190, 30, 0.55);
+  --a-indicatorOrange: rgba(238, 128, 32, 0.6);
+  --a-indicatorRed: rgba(214, 52, 52, 0.55);
+  --a-whiteTile: #FBFBF8;
+  --a-whiteTileEdge: #D9DCD6;
+  --a-rubber: #B23A3A;
+  --a-rubberSide: #7E2626;
+  --a-labelPaper: #FFF8E6;
+  --a-foodSample: rgba(236, 222, 190, 0.35);
+  --a-iodineBrown: rgba(176, 108, 34, 0.6);
+  --a-iodineBlueBlack: rgba(22, 26, 64, 0.88);
+  --a-benedictBlue: rgba(38, 110, 214, 0.55);
+  --a-benedictGreen: rgba(70, 150, 70, 0.62);
+  --a-benedictYellow: rgba(226, 192, 40, 0.7);
+  --a-benedictOrange: rgba(224, 118, 30, 0.75);
+  --a-benedictBrick: rgba(166, 50, 28, 0.85);
+  --a-biuretBlue: rgba(70, 130, 222, 0.45);
+  --a-biuretViolet: rgba(128, 58, 172, 0.62);
+  --a-emulsionWhite: rgba(250, 250, 244, 0.92);
+  --a-rackWood: #C9A36B;
+  --a-rackWoodSide: #9C7A48;
+  --a-hotPlate: #5B6573;
+  --a-hotPlateSide: #3F4752;
+  --a-hotPlateLamp: #E4572E;
+  --a-steam: rgba(150, 165, 180, 0.6);
+  --a-thread: #4A4036;
+  --a-bobBrass: #D4A93C;
+  --a-bobBrassSide: #9C7622;
+  --a-cork: #C68B59;
+  --a-corkSide: #8F5E35;
+  --a-ruleWood: #F1E3B8;
+  --a-ruleInk: #2B2B2B;
+  --a-stopwatchBody: #2F3A47;
+  --a-stopwatchBodySide: #1C242E;
+  --a-stopwatchButton: #C9D1DA;
+  --a-sulfurCloud: rgba(242, 236, 200, 1);
+  --a-thermometerLiquid: #C8323E;
+  --a-crossPaper: #FCFCF7;
+  --a-crossInk: #1B1B1B;
+  --a-potatoFlesh: #F0DE9C;
+  --a-potatoFleshSide: #D6BE6E;
+  --a-potatoCut: #F8EDC2;
+  --a-potatoOutline: #8A7434;
+  --a-wetShine: rgba(255, 255, 255, 0.85);
+  --a-paperTowel: #F8F8F3;
+  --a-paperTowelEdge: #DCDDD3;
+  --a-paperTowelDamp: rgba(140, 160, 176, 0.32);
+  --a-caseMetal: #3A4250;
+  --a-caseMetalSide: #262C36;
+  --a-caseInside: #59626F;
+  --a-pcb: #2E6B48;
+  --a-pcbDark: #1F4D33;
+  --a-chip: #1B1F24;
+  --a-chipText: #8A93A0;
+  --a-gold: #D9AE3E;
+  --a-socketPlastic: #E7DCC2;
+  --a-heatsink: #C3CBD4;
+  --a-heatsinkSide: #8E99A6;
+  --a-fanBlade: #2B3038;
+  --a-psuBody: #30353D;
+  --a-cableBlack: #15181C;
+  --a-thermalPaste: #B9BEC4;
+  --a-strapBand: #2C62B8;
+  --a-ledGreen: #3BE07A;
+  --a-ledOff: #4B5360;
+  --a-screenBezel: #20252C;
+  --a-screenOff: #0E1115;
+  --a-screenBios: #12306B;
+  --a-screenDesktop: #2B7A9E;
+  --a-screenText: #E8EEF5;
+  --a-screenWarn: #FFB23E;
+  --a-antistaticMat: #7C8794;
+  --a-antistaticMatEdge: #5E6874;
+  --a-dieBody: #FBFAF5;
+  --a-dieSide: #DAD5C7;
+  --a-diePip: #1E2228;
+  --a-trayRim: #7A5534;
+  --a-trayRimDark: #5A3D24;
+  --a-trayFelt: #2F6B4F;
+  --a-trayFeltDark: #245640;
+  --a-cupBody: #8A3B2E;
+  --a-cupBodyDark: #662A20;
+  --a-cupRim: #B5594A;
+  --a-spinnerBoard: #F4F1E8;
+  --a-spinnerEdge: #3A3F47;
+  --a-spinnerRed: #D9483B;
+  --a-spinnerBlue: #3C74C9;
+  --a-spinnerYellow: #F2C230;
+  --a-spinnerGreen: #3E9B57;
+  --a-spinnerArrow: #22272E;
+  --i-text: #1F2937;
+  --i-textMuted: #5B6573;
+  --i-surface: #FFFFFF;
+  --i-background: #F4F6F8;
+  --i-border: #D5DCE3;
+  --i-accent: #2B4A8B;
+  --i-good: #15803D;
+  --i-bad: #B91C1C;
+  --i-onAccent: #FFFFFF;
+  --i-focus: #1D4ED8;
+  --i-radius: 8px;
+  --i-fontStack: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --i-fontMono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --m-fast: 120ms;
+  --m-normal: 240ms;
+}
+        /* Include padding and borders in an element's width, so sizes behave predictably */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    /* Every value below comes from tokens.js through a variable.
+     Prefixes: --a- apparatus, --i- interface, --m- motion. */
+    font: 16px/1.45 var(--i-fontStack);
+    color: var(--i-text);
+    background: var(--i-background);
+}
+
+/* The page is a grid of three rows: header (own height), body (all remaining space),
+   footer (own height). 100dvh is the visible screen height, even with a phone's address bar.
+   overflow: hidden stops the whole page from scrolling on desktop. */
+.app {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* HEADER */
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--i-surface);
+    border-bottom: 1px solid var(--i-border);
+}
+
+/* min-width: 0 lets a long title shrink instead of pushing the buttons off screen */
+.id {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+}
+
+h1 {
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.subject {
+    color: var(--i-textMuted);
+    font-size: 0.9rem;
+}
+
+/* BUTTONS: compact (36px) with a mouse; 44px, the comfortable touch target, on touch
+   screens (see the pointer: coarse rule at the end of the file) */
+.lang,
+.tools {
+    display: flex;
+    gap: 4px;
+}
+
+.tools {
+    gap: 12px;
+}
+
+/* An icon-only button: square, the icon in the middle */
+.btn.icon {
+    display: grid;
+    place-items: center;
+    padding: 0;
+}
+
+/* The speaker shows waves when sound is on, a cross when it is off */
+#sound[aria-pressed="true"] .off,
+#sound[aria-pressed="false"] .on {
+    display: none;
+}
+
+.lang button,
+.btn {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--i-text);
+    background: var(--i-surface);
+    border: 1px solid var(--i-border);
+    border-radius: var(--i-radius);
+    cursor: pointer;
+    transition: transform var(--m-fast);
+}
+
+/* The active language button is filled with the accent colour.
+   Colour is not the only signal: it is also announced through aria-pressed. */
+.lang button[aria-pressed="true"] {
+    background: var(--i-accent);
+    color: var(--i-onAccent);
+    border-color: var(--i-accent);
+}
+
+/* A small shrink on press, so touches feel acknowledged */
+.lang button:active,
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* The side panel button: the left bar of its icon is filled while the panel shows */
+#panel-toggle[aria-pressed="false"] .fill {
+    display: none;
+}
+
+/* Visible ring when a keyboard user tabs to a control */
+:focus-visible {
+    outline: 3px solid var(--i-focus);
+    outline-offset: 2px;
+}
+
+/* BODY: two columns on desktop, a 300px panel and the canvas taking the rest.
+   The areas are named so we can swap their order on phones without touching the HTML.
+   min-height: 0 stops the grid from growing taller than the screen. */
+.body {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    grid-template-areas: "panel stage";
+    min-height: 0;
+}
+
+/* The panel folded away: the bench takes the whole width */
+.app.panel-closed .body {
+    grid-template-columns: 1fr;
+    grid-template-areas: "stage";
+}
+
+/* The panel scrolls inside itself if its controls are too tall.
+   min-width and min-height of 0 are the usual fix for unwanted page scrolling. */
+.panel {
+    grid-area: panel;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px 14px;
+    background: var(--i-surface);
+    border-right: 1px solid var(--i-border);
+}
+
+.panel h2 {
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* flex: 1 pushes the Restore button to the bottom of the panel */
+.controls {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* The canvas wrapper fills all the space it is given */
+.stage {
+    grid-area: stage;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px;
+}
+
+.canvas-wrap {
+    position: relative;   /* the step card is placed over it */
+    width: 100%;
+    height: 100%;
+    background: var(--i-surface);
+    border: 1px solid var(--i-border);
+    border-radius: var(--i-radius);
+    overflow: hidden;
+}
+
+/* touch-action: none turns off the browser's scrolling and zooming on the canvas,
+   so dragging objects with a finger works */
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.foot {
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: var(--i-textMuted);
+    background: var(--i-surface);
+    border-top: 1px solid var(--i-border);
+}
+
+/* PHONES AND TABLETS (860px or narrower):
+   one column, canvas first, controls below. The page may scroll vertically here,
+   and the canvas takes 60% of the screen height with a minimum so it never gets tiny. */
+@media (max-width: 860px) {
+    .app {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .body {
+        grid-template-columns: 1fr;
+        grid-template-areas: "stage" "panel";
+    }
+
+    .stage {
+        padding: 8px;
+    }
+
+    .canvas-wrap {
+        height: 60vh;
+        min-height: 320px;
+    }
+
+    /* The header's buttons keep their size; the title wraps instead */
+    .top {
+        padding: 8px 10px;
+    }
+    .id {
+        flex-wrap: wrap;
+        column-gap: 8px;
+        row-gap: 0;
+    }
+    .tools {
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .panel {
+        border-right: 0;
+        border-top: 1px solid var(--i-border);
+    }
+}
+
+/* SHORT AND WIDE SCREENS (for example a phone in landscape):
+   wider than 860px, so the desktop rules apply, but too short for the desktop lock.
+   The min-width stops this rule from fighting the 860px rule above, which already
+   handles narrow screens. */
+@media (max-height: 520px) and (min-width: 861px) {
+
+    /* Release the one-screen lock: the page grows with its content and can scroll */
+    .app {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    /* Only the page scrolls, not the panel too, because two scroll areas are awkward on touch */
+    .panel {
+        overflow: visible;
+    }
+
+    /* A percentage height has nothing to measure now that the page height is automatic,
+     so give the canvas a fixed height that is still usable */
+    .stage {
+        padding: 8px;
+    }
+
+    .canvas-wrap {
+        height: 360px;
+    }
+
+    /* Win back a little vertical space from the header and footer */
+    .top,
+    .foot {
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+}
+
+/* Respect people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* ---------- Controls that sims build inside the panel ---------- */
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.group-title {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--i-textMuted);
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.btn-row .btn {
+    flex: 1 1 auto;
+    padding: 0 10px;
+}
+
+/* A row of equal buttons that never wraps (e.g. −1, −0.1, +0.1, +1) */
+.btn-row.even {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+}
+.btn-row.even .btn {
+    padding: 0 4px;
+}
+
+.btn[aria-pressed="true"] {
+    background: var(--i-accent);
+    color: var(--i-onAccent);
+    border-color: var(--i-accent);
+}
+
+.message {
+    min-height: 1.4em;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+
+/* Sliders, the checkbox and the calculation box */
+.slider-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.slider-label .val {
+    font-weight: 400;
+    color: var(--i-textMuted);
+    font-variant-numeric: tabular-nums;
+}
+
+input[type="range"].slider {
+    width: 100%;
+    min-height: 28px;
+    margin: 0;
+    accent-color: var(--i-accent);
+    cursor: pointer;
+}
+
+input[type="range"].slider:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--i-accent);
+}
+
+.calc {
+    margin: 0;
+    padding: 10px 12px;
+    background: var(--i-background);
+    border: 1px solid var(--i-border);
+    border-radius: var(--i-radius);
+    font-family: var(--i-fontMono);
+    font-size: 0.85rem;
+}
+
+.calc p {
+    margin: 2px 0;
+}
+
+/* The hidden attribute must always win. Without this, any rule that sets display
+   (like display: flex on .group) would keep a "hidden" element on screen. */
+[hidden] {
+    display: none !important;
+}
+
+/* Read by screen readers but not drawn on screen. Used for spoken announcements.
+   (display: none would hide it from screen readers too, so we shrink it instead.) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.hint {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--i-textMuted);
+}
+/* Buttons that cannot be used yet (e.g. a step that comes later) */
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.btn + .btn {
+    margin-top: 6px;
+}
+.btn-row .btn + .btn {
+    margin-top: 0;
+}
+
+/* A results table the learner types into (e.g. titration readings) */
+.table-wrap {
+    overflow-x: auto;
+}
+.results {
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    width: 100%;
+}
+.results th,
+.results td {
+    border: 1px solid var(--i-border);
+    padding: 3px 4px;
+    text-align: center;
+}
+.results th[scope="row"] {
+    text-align: left;
+    font-weight: 600;
+}
+.field {
+    width: 100%;
+    min-width: 4.2em;
+    min-height: 30px;
+    padding: 2px 4px;
+    font: inherit;
+    font-family: var(--i-fontMono);
+    text-align: center;
+    color: var(--i-text);
+    background: var(--i-surface);
+    border: 1px solid var(--i-border);
+    border-radius: 4px;
+}
+.field:disabled {
+    background: var(--i-background);
+}
+.field.ok {
+    border-color: var(--i-good);
+    box-shadow: inset 0 0 0 1px var(--i-good);
+}
+.field.bad {
+    border-color: var(--i-bad);
+    box-shadow: inset 0 0 0 1px var(--i-bad);
+}
+.answer {
+    display: grid;
+    grid-template-columns: 1fr 7em;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    font-size: 0.85rem;
+}
+
+/* ---------- The step card ----------
+   Shows only the current step of the procedure, over a free corner of the bench, with just
+   the controls that step needs. A sim adds "right" to put it in the top right corner.
+   It pops in when the step changes. */
+.step-card {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: max-content;
+    max-width: min(300px, 46%);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px 10px;
+    font-size: 0.85rem;
+    background: var(--i-surface);
+    border: 1px solid var(--i-border);
+    border-left: 4px solid var(--i-accent);
+    border-radius: var(--i-radius);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+.step-card.right {
+    left: auto;
+    right: 10px;
+}
+.step-card .step-kicker {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--i-textMuted);
+}
+.step-card .step-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+.step-card .step-how {
+    margin: 0;
+    color: var(--i-textMuted);
+    line-height: 1.4;
+}
+.step-card .btn {
+    min-height: 32px;
+    font-size: 0.85rem;
+}
+.step-card.pop {
+    animation: step-pop var(--m-fast) ease-out;
+}
+@keyframes step-pop {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+/* The instructions: closed at first, below the controls and results */
+.instructions {
+    padding-top: 8px;
+    border-top: 1px solid var(--i-border);
+}
+.instructions-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* A closed group the learner opens when needed (e.g. the bench actions as keyboard controls) */
+details.group > summary {
+    cursor: pointer;
+    list-style-position: inside;
+    padding: 7px 0;          /* about 32px to click */
+}
+details.group:not([open]) > :not(summary) {
+    display: none;
+}
+
+/* NARROW SCREENS: there is no free corner on a phone-sized bench, so the card sits in a
+   strip under the canvas (near the thumbs) instead of over it; the canvas takes the space left */
+@media (max-width: 860px) {
+    .canvas-wrap {
+        display: flex;
+        flex-direction: column;
+    }
+    .canvas-wrap canvas {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+    }
+    .step-card {
+        position: static;
+        width: auto;
+        max-width: none;
+        border: 0;
+        border-bottom: 1px solid var(--i-border);
+        border-left: 4px solid var(--i-accent);
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+/* TOUCH SCREENS: fingers need bigger targets than a mouse pointer */
+@media (pointer: coarse) {
+    .lang button,
+    .btn,
+    .step-card .btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    input[type="range"].slider {
+        min-height: 44px;
+    }
+    .check {
+        min-height: 44px;
+    }
+    details.group > summary {
+        padding: 12px 0;     /* about 44px for a finger */
+    }
+    .field {
+        min-height: 40px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <header class="top">
+            <div class="id">
+                <h1 id="sim-title"></h1>
+                <span id="sim-subject" class="subject"></span>
+            </div>
+            <div class="tools">
+            <!-- Show or hide the side panel (controls and results), like a sidebar -->
+            <button type="button" id="panel-toggle" class="btn icon" aria-pressed="true" aria-controls="panel" data-i18n-tip="panelTip">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                    <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M9 4v16" stroke="currentColor" stroke-width="2"/>
+                    <rect class="fill" x="4" y="5" width="4" height="14" fill="currentColor"/>
+                </svg>
+            </button>
+            <!-- Sound on/off, for every sim. The speaker shows waves when sound is on. -->
+            <button type="button" id="sound" class="btn icon" aria-pressed="true" data-i18n-tip="soundTip">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                    <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+                    <g class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g>
+                    <g class="off" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M16 9l5 6M21 9l-5 6"/></g>
+                </svg>
+            </button>
+            <div class="lang" role="group" data-i18n-tip="language">
+                <button type="button" data-lang="en" aria-pressed="true" data-tip-en="English"
+                    data-tip-fr="Anglais">EN</button>
+                <button type="button" data-lang="fr" aria-pressed="false" data-tip-en="French"
+                    data-tip-fr="Français">FR</button>
+            </div>
+            </div>
+        </header>
+
+        <main class="body">
+            <section class="stage">
+                <div class="canvas-wrap">
+                    <canvas id="canvas" role="img" data-i18n-tip="canvasLabel"></canvas>
+                    <!-- The step card: a sim that walks the learner through steps shows the
+                         current one here, over a free corner of the bench. Others leave it hidden. -->
+                    <div id="step" class="step-card" role="region" data-i18n-tip="stepLabel" hidden></div>
+                </div>
+            </section>
+
+            <aside class="panel" id="panel" aria-labelledby="panel-title">
+                <h2 id="panel-title" data-i18n="controls"></h2>
+                <div id="controls" class="controls"></div>
+                <!-- The sim's instructions and explanations: kept, but closed at first, so the
+                     controls and the results come first. Hidden if the sim puts nothing in it. -->
+                <details id="instructions" class="group instructions" hidden>
+                    <summary class="group-title" data-i18n="instructions"></summary>
+                    <div id="instructions-body" class="instructions-body"></div>
+                </details>
+                <button type="button" id="restore" class="btn" data-i18n="restore" data-i18n-tip="restoreTip"></button>
+            </aside>
+        </main>
+
+        <footer class="foot"><span data-i18n="footer"></span></footer>
+    </div>
+
+    <script>window.SKUU_TOKENS = {"apparatus":{"glass":"#D6EFFF","glassHighlight":"#FFFFFF","glassOutline":"#3B4A5A","water":"#A5DAFF","waterDeep":"#5FADED","solidFace":"#B8C2CC","solidSide":"#8D99A5","shadow":"rgba(15, 23, 42, 0.18)","outlineWidth":"2px","shadowFade":"rgba(15, 23, 42, 0)","glassHighlightFade":"rgba(255, 255, 255, 0)","solidAluminiumFace":"#D5DCE4","solidAluminiumSide":"#A9B4C0","solidIronFace":"#556270","solidIronSide":"#37424F","solidCopperFace":"#D9823B","solidCopperSide":"#A85C23","solidGlassFace":"#B7E0DC","solidGlassSide":"#8CC6C0","balanceBody":"#CBD3DC","balanceBodySide":"#9CA8B6","balancePan":"#B4BECA","balanceScreen":"#1B2430","balanceDigits":"#7CF2B8","benchTop":"#E6D8BF","benchFront":"#CDB992","tapMetal":"#DCE2E8","tapMetalSide":"#9AA6B3","tapHandle":"#1E5FA8","indicatorPink":"rgba(226, 64, 150, 0.55)","indicatorYellow":"rgba(240, 190, 30, 0.55)","indicatorOrange":"rgba(238, 128, 32, 0.6)","indicatorRed":"rgba(214, 52, 52, 0.55)","whiteTile":"#FBFBF8","whiteTileEdge":"#D9DCD6","rubber":"#B23A3A","rubberSide":"#7E2626","labelPaper":"#FFF8E6","foodSample":"rgba(236, 222, 190, 0.35)","iodineBrown":"rgba(176, 108, 34, 0.6)","iodineBlueBlack":"rgba(22, 26, 64, 0.88)","benedictBlue":"rgba(38, 110, 214, 0.55)","benedictGreen":"rgba(70, 150, 70, 0.62)","benedictYellow":"rgba(226, 192, 40, 0.7)","benedictOrange":"rgba(224, 118, 30, 0.75)","benedictBrick":"rgba(166, 50, 28, 0.85)","biuretBlue":"rgba(70, 130, 222, 0.45)","biuretViolet":"rgba(128, 58, 172, 0.62)","emulsionWhite":"rgba(250, 250, 244, 0.92)","rackWood":"#C9A36B","rackWoodSide":"#9C7A48","hotPlate":"#5B6573","hotPlateSide":"#3F4752","hotPlateLamp":"#E4572E","steam":"rgba(150, 165, 180, 0.6)","thread":"#4A4036","bobBrass":"#D4A93C","bobBrassSide":"#9C7622","cork":"#C68B59","corkSide":"#8F5E35","ruleWood":"#F1E3B8","ruleInk":"#2B2B2B","stopwatchBody":"#2F3A47","stopwatchBodySide":"#1C242E","stopwatchButton":"#C9D1DA","sulfurCloud":"rgba(242, 236, 200, 1)","thermometerLiquid":"#C8323E","crossPaper":"#FCFCF7","crossInk":"#1B1B1B","potatoFlesh":"#F0DE9C","potatoFleshSide":"#D6BE6E","potatoCut":"#F8EDC2","potatoOutline":"#8A7434","wetShine":"rgba(255, 255, 255, 0.85)","paperTowel":"#F8F8F3","paperTowelEdge":"#DCDDD3","paperTowelDamp":"rgba(140, 160, 176, 0.32)","caseMetal":"#3A4250","caseMetalSide":"#262C36","caseInside":"#59626F","pcb":"#2E6B48","pcbDark":"#1F4D33","chip":"#1B1F24","chipText":"#8A93A0","gold":"#D9AE3E","socketPlastic":"#E7DCC2","heatsink":"#C3CBD4","heatsinkSide":"#8E99A6","fanBlade":"#2B3038","psuBody":"#30353D","cableBlack":"#15181C","thermalPaste":"#B9BEC4","strapBand":"#2C62B8","ledGreen":"#3BE07A","ledOff":"#4B5360","screenBezel":"#20252C","screenOff":"#0E1115","screenBios":"#12306B","screenDesktop":"#2B7A9E","screenText":"#E8EEF5","screenWarn":"#FFB23E","antistaticMat":"#7C8794","antistaticMatEdge":"#5E6874","dieBody":"#FBFAF5","dieSide":"#DAD5C7","diePip":"#1E2228","trayRim":"#7A5534","trayRimDark":"#5A3D24","trayFelt":"#2F6B4F","trayFeltDark":"#245640","cupBody":"#8A3B2E","cupBodyDark":"#662A20","cupRim":"#B5594A","spinnerBoard":"#F4F1E8","spinnerEdge":"#3A3F47","spinnerRed":"#D9483B","spinnerBlue":"#3C74C9","spinnerYellow":"#F2C230","spinnerGreen":"#3E9B57","spinnerArrow":"#22272E"},"interface":{"text":"#1F2937","textMuted":"#5B6573","surface":"#FFFFFF","background":"#F4F6F8","border":"#D5DCE3","accent":"#2B4A8B","good":"#15803D","bad":"#B91C1C","onAccent":"#FFFFFF","focus":"#1D4ED8","radius":"8px","fontStack":"system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif","fontMono":"ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace"},"motion":{"fast":"120ms","normal":"240ms"}};</script>
+    <script>// ----- component: core/shapes.js -----
+/*
+ * SHARED DRAWING HELPERS
+ *
+ * Small drawing tools used by more than one component. They draw nothing on their own,
+ * so this card in the showcase has no pictures. Components call them while drawing.
+ * The build always includes everything in the core folder, so sims never list it.
+ */
+window.SKUU_LAB = window.SKUU_LAB || {};
+
+(function () {
+    // Adds a rounded rectangle to the current path. It does not fill or stroke it.
+    // r must not be more than half the shorter side.
+    function roundedRect(ctx, x, y, w, h, r) {
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    // A soft shadow on the surface under an object: the lower half of a fading ellipse.
+    //   cx, y   the middle of the object's bottom edge
+    //   rx      how far the shadow reaches sideways
+    //   ry      how far it reaches downward
+    // A gradient is used instead of shadowBlur, because blur is slow on low-end phones.
+    function softShadow(ctx, cx, y, rx, ry) {
+        var t = window.SKUU_TOKENS.apparatus;
+        if (ry < 1 || rx < 1) return;                                 // no room: skip
+
+        ctx.save();
+        ctx.translate(cx, y);                                         // origin at the object's bottom edge
+        ctx.scale(1, ry / rx);                                        // squash a circle into an ellipse
+        var gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+        gradient.addColorStop(0, t.shadow);                           // darkest in the middle...
+        gradient.addColorStop(1, t.shadowFade);                       // ...fading to nothing at the edge
+        ctx.fillStyle = gradient;
+        ctx.fillRect(-rx, 0, 2 * rx, rx);                             // lower half only (y from 0 down)
+        ctx.restore();
+    }
+
+    window.SKUU_LAB.shapes = {
+        title: 'Shared drawing helpers',
+        category: 'helpers',
+        description: 'roundedRect and softShadow, used by several components. Draws nothing by itself.',
+        roundedRect: roundedRect,
+        softShadow: softShadow
+    };
+})();
+// ----- component: core/sound.js -----
+/*
+ * SOUND ENGINE
+ *
+ * Makes sounds in the browser with the Web Audio API, so there are no sound files: the page
+ * stays one small file that works offline. Like shapes.js it draws nothing, and the build
+ * includes it in every sim.
+ *
+ * It knows nothing about water or metal. It only offers three building blocks:
+ *   loop(name, level, shape)  a hiss that keeps going (running water is one)
+ *   burst(shape)              a short hiss (a splash, the thud of a knock)
+ *   tone(shape)               a short note that can slide in pitch (a bubble, a ring, a beep)
+ * The materials and instruments build their own sounds from these: water.sounds,
+ * solidObject.sounds, massBalance.sounds. So water sounds the same in every sim.
+ *
+ * How:
+ *   - "Noise" is random numbers played as sound: a hiss with every pitch in it.
+ *   - A filter keeps only some pitches of it. Low = rumble, high = hiss.
+ *   - A gain is a volume knob. Ramping it smoothly avoids clicks.
+ *
+ * Browsers only allow sound after the user clicks or presses a key, so nothing plays before
+ * that. The on/off choice is kept in the browser for every sim.
+ */
+window.SKUU_LAB = window.SKUU_LAB || {};
+
+(function () {
+    var STORE = 'skuulabs-sound';
+    var audio = null;         // the AudioContext, made on first use
+    var noise = null;         // 2 seconds of noise, shared by every sound
+    var loops = {};           // the hisses that keep going, by name
+    var enabled = true;
+
+    try { enabled = localStorage.getItem(STORE) !== 'off'; } catch (e) { /* storage blocked */ }
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v || 0)); }
+
+    // The audio system, or null if the browser has none
+    function context() {
+        if (audio) return audio;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audio = new AC();
+        noise = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+        var data = noise.getChannelData(0);
+        for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        return audio;
+    }
+
+    // The first click or key press unlocks sound (a browser rule)
+    function unlock() {
+        if (audio && audio.state === 'suspended') audio.resume();
+    }
+    document.addEventListener('pointerdown', unlock, true);
+    document.addEventListener('keydown', unlock, true);
+
+    function noiseSource(ac) {
+        var src = ac.createBufferSource();
+        src.buffer = noise;
+        src.loop = true;
+        src.loopStart = Math.random();          // start somewhere new, so sounds don't repeat exactly
+        return src;
+    }
+
+    // A hiss that keeps going while level > 0. Call it again to change it; level 0 fades it out.
+    //   name:  each name is a separate sound ('tap', 'overflow' ...)
+    //   level: 0 (silent) to 1 (loudest)
+    //   shape: { freq: centre pitch in Hz, q: how narrow (higher = more of a whistle),
+    //            wobble: how much the pitch wanders, in Hz (makes water gurgle), gain: loudness }
+    function loop(name, level, shape) {
+        level = enabled ? clamp01(level) : 0;
+        var l = loops[name];
+        if (!l && level === 0) return;
+        var ac = context();
+        if (!ac) return;
+        shape = shape || {};
+        var now = ac.currentTime;
+
+        if (!l) {
+            l = loops[name] = { src: noiseSource(ac), band: ac.createBiquadFilter(), gain: ac.createGain(),
+                wobble: ac.createOscillator(), depth: ac.createGain() };
+            l.band.type = 'bandpass';
+            l.gain.gain.value = 0;
+            l.wobble.frequency.value = 5 + Math.random() * 3;    // a few wanders a second
+            l.wobble.connect(l.depth);
+            l.depth.connect(l.band.frequency);
+            l.src.connect(l.band);
+            l.band.connect(l.gain);
+            l.gain.connect(ac.destination);
+            l.src.start();
+            l.wobble.start();
+        }
+        l.band.frequency.setTargetAtTime(shape.freq || 1000, now, 0.1);
+        l.band.Q.setTargetAtTime(shape.q || 1, now, 0.1);
+        l.depth.gain.setTargetAtTime(shape.wobble || 0, now, 0.1);
+        l.gain.gain.setTargetAtTime((shape.gain || 0.2) * Math.sqrt(level), now, 0.08);
+
+        if (level === 0) {
+            // Fade out, then stop and forget it, so nothing keeps running in the background
+            delete loops[name];
+            l.src.stop(now + 0.5);
+            l.wobble.stop(now + 0.5);
+        }
+    }
+
+    // A short hiss. shape: { from, to: pitch at the start and end (Hz), time: seconds,
+    //   loudness: 0 to 1, delay: seconds before it starts }
+    function burst(shape) {
+        if (!enabled) return;
+        var ac = context();
+        if (!ac) return;
+        var at = ac.currentTime + (shape.delay || 0);
+        var src = noiseSource(ac);
+        var filter = ac.createBiquadFilter();
+        var gain = ac.createGain();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(shape.from, at);
+        filter.frequency.exponentialRampToValueAtTime(shape.to || shape.from, at + shape.time);
+        envelope(gain, at, shape.loudness, shape.time);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ac.destination);
+        src.start(at);
+        src.stop(at + shape.time + 0.05);
+    }
+
+    // A short note. shape: { freq, to: pitch at the end (Hz, optional), time: seconds,
+    //   loudness: 0 to 1, delay: seconds, wave: 'sine' (pure) or 'triangle', 'square' (buzzier) }
+    function tone(shape) {
+        if (!enabled) return;
+        var ac = context();
+        if (!ac) return;
+        var at = ac.currentTime + (shape.delay || 0);
+        var osc = ac.createOscillator();
+        var gain = ac.createGain();
+        osc.type = shape.wave || 'sine';
+        osc.frequency.setValueAtTime(shape.freq, at);
+        if (shape.to) osc.frequency.exponentialRampToValueAtTime(shape.to, at + shape.time);
+        envelope(gain, at, shape.loudness, shape.time);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(at);
+        osc.stop(at + shape.time + 0.05);
+    }
+
+    // Volume: up almost at once, then dies away. "Exponential" fades sound natural to the ear.
+    function envelope(gain, at, loudness, time) {
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, loudness), at + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + time);
+    }
+
+    function setEnabled(on) {
+        enabled = !!on;
+        try { localStorage.setItem(STORE, enabled ? 'on' : 'off'); } catch (e) { /* not kept, still works */ }
+        if (!enabled) Object.keys(loops).forEach(function (name) { loop(name, 0); });
+    }
+
+    window.SKUU_LAB.sound = {
+        title: 'Sound engine',
+        category: 'core',
+        description: 'Makes sounds in code (no sound files): loop() for a steady hiss, burst() and tone() for short sounds. Materials build their sounds from these.',
+        loop: loop,
+        burst: burst,
+        tone: tone,
+        isEnabled: function () { return enabled; },
+        setEnabled: setEnabled,
+        running: function () { return Object.keys(loops); }   // for tests: which loops are playing
+    };
+})();
+
+// ----- component: fittings/retort-stand.js -----
+/*
+ * RETORT STAND AND CLAMP: contract
+ *
+ * A heavy base, an upright rod, and a clamp reaching to the right to hold something
+ * upright, such as a burette.
+ *
+ * Inputs (props):
+ *   clampAt  where the clamp is, as a share of the box height from the top (0 to 1). Default 0.3.
+ *   holdW    the width of what the clamp holds, in pixels. Default: a share of the box.
+ *
+ * The clamp's jaws are centred on the box's RIGHT edge: the sim puts the box so that edge
+ * is the middle of the burette. layout() gives the rod and the clamp position.
+ *
+ * No physics: it stands where it is drawn.
+ */
+window.SKUU_LAB = window.SKUU_LAB || {};
+
+(function () {
+    function layout(box, props) {
+        props = props || {};
+        var rodW = Math.max(4, Math.min(box.w * 0.05, 10));
+        var baseH = Math.max(6, box.h * 0.025);
+        var lay = {
+            rodX: box.x + Math.max(rodW, box.w * 0.15),
+            rodW: rodW,
+            rodTop: box.y,
+            baseTop: box.y + box.h - baseH,
+            baseH: baseH,
+            baseLeft: box.x,
+            baseW: Math.min(box.w * 0.9, (box.x + box.w) - box.x),
+            clampY: box.y + box.h * (props.clampAt === undefined ? 0.3 : props.clampAt),
+            holdX: box.x + box.w,
+            holdW: props.holdW || Math.max(10, box.w * 0.12)
+        };
+        return lay;
+    }
+
+    function draw(ctx, box, props) {
+        var t = window.SKUU_TOKENS.apparatus;
+        var lay = layout(box, props);
+        var r = window.SKUU_LAB.shapes.roundedRect;
+        var lw = parseFloat(t.outlineWidth) * 0.75;
+        ctx.save();
+        ctx.strokeStyle = t.glassOutline;
+        ctx.lineWidth = lw;
+
+        // Base and rod, in the tap's metal colours
+        var g = ctx.createLinearGradient(lay.rodX - lay.rodW / 2, 0, lay.rodX + lay.rodW / 2, 0);
+        g.addColorStop(0, t.tapMetal);
+        g.addColorStop(1, t.tapMetalSide);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.rect(lay.rodX - lay.rodW / 2, lay.rodTop, lay.rodW, lay.baseTop - lay.rodTop);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = t.tapMetalSide;
+        ctx.beginPath();
+        r(ctx, lay.baseLeft, lay.baseTop, lay.baseW, lay.baseH, Math.min(3, lay.baseH / 2));
+        ctx.fill();
+        ctx.stroke();
+
+        // The clamp: a boss on the rod, an arm, and two jaws round the held object
+        var armH = Math.max(4, lay.rodW * 0.7);
+        var jawW = lay.holdW * 0.35, jawH = armH * 2.6;
+        ctx.fillStyle = t.tapMetal;
+        ctx.beginPath();
+        r(ctx, lay.rodX - lay.rodW, lay.clampY - armH * 1.2, lay.rodW * 2, armH * 2.4, 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.rect(lay.rodX + lay.rodW, lay.clampY - armH / 2, lay.holdX - lay.holdW / 2 - jawW - lay.rodX - lay.rodW, armH);
+        ctx.fill();
+        ctx.stroke();
+        [-1, 1].forEach(function (side) {
+            var x = side < 0 ? lay.holdX - lay.holdW / 2 - jawW : lay.holdX + lay.holdW / 2;
+            ctx.beginPath();
+            r(ctx, x, lay.clampY - jawH / 2, jawW, jawH, 2);
+            ctx.fill();
+            ctx.stroke();
+        });
+        ctx.restore();
+    }
+
+    window.SKUU_LAB.retortStand = {
+        title: 'Retort stand and clamp',
+        category: 'fittings',
+        description: 'Holds a burette upright. The clamp is centred on the box\'s right edge. Inputs: clampAt, holdW.',
+        layout: layout,
+        draw: draw,
+        specimens: [
+            { label: 'Clamp high', props: { clampAt: 0.2 } },
+            { label: 'Clamp low', props: { clampAt: 0.6 } }
+        ]
+    };
+})();
+
+// ----- component: fittings/pendulum.js -----
+/*
+ * SIMPLE PENDULUM: contract
+ *
+ * A brass bob on a thread, gripped at the top by a split cork (held in a clamp).
+ *
+ * Inputs (props):
+ *   length   pixels from the bottom of the cork (the point of suspension) to the CENTRE of
+ *            the bob. Default: 80% of the box height.
+ *   bobR     the bob's radius in pixels. Default: 6% of the box width, at least 4.
+ *   angle    radians from the vertical, positive to the right. Default 0.
+ *   cork     false to leave out the cork (e.g. inside a magnifier). Default true.
+ *
+ * The point of suspension is the middle of the box's TOP edge; the cork sits just above it.
+ * layout(box, props) gives the pivot, the cork and the bob's centre, so the sim can aim at it.
+ * No physics: the sim decides the angle.
+ */
+window.SKUU_LAB = window.SKUU_LAB || {};
+
+(function () {
+    function layout(box, props) {
+        props = props || {};
+        var len = props.length === undefined ? box.h * 0.8 : props.length;
+        var r = props.bobR || Math.max(4, box.w * 0.06);
+        var a = props.angle || 0;
+        var px = box.x + box.w / 2, py = box.y;
+        var corkW = Math.max(8, r * 1.6), corkH = Math.max(8, r * 1.3);
+        return {
+            pivot: { x: px, y: py },
+            cork: { x: px - corkW / 2, y: py - corkH, w: corkW, h: corkH },
+            bob: { x: px + Math.sin(a) * len, y: py + Math.cos(a) * len, r: r },
+            length: len, angle: a
+        };
+    }
+
+    function draw(ctx, box, props) {
+        props = props || {};
+        var t = window.SKUU_TOKENS.apparatus;
+        var lay = layout(box, props);
+        var b = lay.bob;
+        ctx.save();
+        ctx.lineJoin = 'round';
+
+        // The thread, from the pivot to the top of the bob
+        ctx.strokeStyle = t.thread;
+        ctx.lineWidth = Math.max(1, Math.min(2, b.r * 0.12));
+        ctx.beginPath();
+        ctx.moveTo(lay.pivot.x, lay.pivot.y);
+        ctx.lineTo(b.x - Math.sin(lay.angle) * b.r, b.y - Math.cos(lay.angle) * b.r);
+        ctx.stroke();
+
+        // The bob: a brass ball with a highlight
+        var g = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.1, b.x, b.y, b.r);
+        g.addColorStop(0, t.bobBrass);
+        g.addColorStop(1, t.bobBrassSide);
+        ctx.fillStyle = g;
+        ctx.strokeStyle = t.glassOutline;
+        ctx.lineWidth = Math.max(1, Math.min(2, b.r * 0.1));
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // The split cork, with its split down the middle
+        if (props.cork !== false) {
+            var c = lay.cork;
+            var cg = ctx.createLinearGradient(c.x, 0, c.x + c.w, 0);
+            cg.addColorStop(0, t.cork);
+            cg.addColorStop(1, t.corkSide);
+            ctx.fillStyle = cg;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(c.x - c.w * 0.1, c.y);
+            ctx.lineTo(c.x + c.w * 1.1, c.y);
+            ctx.lineTo(c.x + c.w, c.y + c.h);
+            ctx.lineTo(c.x, c.y + c.h);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(lay.pivot.x, c.y);
+            ctx.lineTo(lay.pivot.x, c.y + c.h);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    window.SKUU_LAB.pendulum = {
+        title: 'Simple pendulum',
+        category: 'fittings',
+        description: 'A brass bob on a thread from a split cork. Inputs: length (px to the bob centre), bobR, angle (rad), cork.',
+        layout: layout,
+        draw: draw,
+        specimens: [
+            { label: 'At rest', props: {} },
+            { label: 'Pulled aside, 0.3 rad', props: { angle: 0.3 } },
+            { label: 'Short thread', props: { length: 40 } },
+            { label: 'Big bob, no cork', props: { bobR: 18, cork: false } }
+        ]
+    };
+})();
+
+// ----- component: measurement/metre-rule.js -----
+/*
+ * METRE RULE: contract
+ *
+ * A wooden rule standing upright, with its 0 at the TOP: a mark every millimetre (when there
+ * is room for them), a longer one every 5 mm and every cm, and a number every 10 cm (or every
+ * cm when there is room for millimetres, as in a magnifier).
+ *
+ * Inputs (props):
+ *   from, to   the part of the rule the box shows, in cm (the box's top is "from"). Default 0 and 100.
+ *   clip       optional { y0, y1 }: only marks between these heights are drawn (a magnifier
+ *              draws a long rule but shows a little of it). Default: the whole box.
+ *
+ * layout(box, props) gives yAt(cm), the height of a mark, and pxPerCm.
+ * No physics and no words (numbers only), so it needs no translation.
+ */
+window.SKUU_LAB = window.SKUU_LAB || {};
+
+(function () {
+    function layout(box, props) {
+        props = props || {};
+        var from = props.from === undefined ? 0 : props.from;
+        var to = props.to === undefined ? 100 : props.to;
+        var pxPerCm = box.h / (to - from);
+        return {
+            from: from, to: to, pxPerCm: pxPerCm,
+            yAt: function (cm) { return box.y + (cm - from) * pxPerCm; },
+            cmAt: function (y) { return from + (y - box.y) / pxPerCm; }
+        };
+    }
+
+    function draw(ctx, box, props) {
+        props = props || {};
+        var t = window.SKUU_TOKENS.apparatus;
+        var ui = window.SKUU_TOKENS.interface;
+        var lay = layout(box, props);
+        var y0 = props.clip ? props.clip.y0 : box.y, y1 = props.clip ? props.clip.y1 : box.y + box.h;
+        ctx.save();
+
+        // The wood
+        ctx.fillStyle = t.ruleWood;
+        ctx.strokeStyle = t.glassOutline;
+        ctx.lineWidth = 1.5;
+        var top = Math.max(box.y, y0 - 4), bottom = Math.min(box.y + box.h, y1 + 4);
+        ctx.fillRect(box.x, top, box.w, bottom - top);
+        ctx.strokeRect(box.x, top, box.w, bottom - top);
+
+        // The marks, on the left edge (next to the thread)
+        var mm = lay.pxPerCm >= 18;           // room for millimetres
+        var halves = lay.pxPerCm >= 6;
+        var step = mm ? 0.1 : halves ? 0.5 : 1;
+        var bigNumbers = mm;                  // close up: a number every cm
+        var size = bigNumbers ? Math.min(14, Math.max(9, lay.pxPerCm * 0.45)) : Math.min(11, Math.max(8, box.w * 0.36));
+        ctx.strokeStyle = t.ruleInk;
+        ctx.fillStyle = t.ruleInk;
+        ctx.lineWidth = 1;
+        ctx.font = size + 'px ' + ui.fontMono;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        var first = Math.max(lay.from, Math.ceil((lay.cmAt(y0) - 0.001) / step) * step);
+        var last = Math.min(lay.to, lay.cmAt(y1));
+        for (var cm = first; cm <= last + 1e-6; cm += step) {
+            var k = Math.round(cm * 10);       // in mm, so the tests are exact
+            var y = Math.round(lay.yAt(k / 10)) + 0.5;
+            var len = k % 10 === 0 ? box.w * 0.5 : k % 5 === 0 ? box.w * 0.34 : box.w * 0.2;
+            ctx.beginPath();
+            ctx.moveTo(box.x, y);
+            ctx.lineTo(box.x + len, y);
+            ctx.stroke();
+            var numbered = bigNumbers ? k % 10 === 0 : k % 100 === 0;
+            if (numbered && y > box.y + size * 0.6 && y < box.y + box.h - size * 0.6) ctx.fillText(String(k / 10), box.x + box.w - 2, y);
+        }
+        ctx.restore();
+    }
+
+    window.SKUU_LAB.metreRule = {
+        title: 'Metre rule',
+        category: 'measurement',
+        description: 'An upright metre rule, 0 at the top, marks every mm when there is room. Inputs: from, to (cm shown), clip { y0, y1 }.',
+        layout: layout,
+        draw: draw,
+        specimens: [
+            { label: 'Whole rule', props: {} },
+            { label: '40 to 60 cm', props: { from: 40, to: 60 } },
+            { label: '48 to 52 cm (close up)', props: { from: 48, to: 52 } }
+        ]
+    };
+})();
+
+// ----- component: measurement/stopwatch.js -----
+/*
+ * STOPWATCH: contract
+ *
+ * A digital stopwatch reading to 0.01 s, with its start/stop button on top. A single press
+ * (on the whole stopwatch) is the sim's to decide: start, stop, or reset.
+ *
+ * Inputs (props):
+ *   time      seconds shown. Default 0.
+ *   running   true while it counts: a small dot blinks on the screen. Default false.
+ *   pressed   true while the button is held down. Default false.
+ *   t         ms, for the blink. Default 0.
+ *
+ * layout(box) gives the body, the screen and the button. Its sound: sounds.click().
+ * No words (numbers only), so it needs no translation.
+ */
+window.SKUU_LAB = window.SKUU_LAB || {};
+
+(function () {
+    var MIN_FONT = 9;
+
+    function layout(box) {
+        // A stopwatch is a little taller than wide: fit that shape in the box, at the bottom
+        var w = Math.min(box.w, box.h * 0.82);
+        var h = w / 0.82;
+        var x = box.x + (box.w - w) / 2, y = box.y + box.h - h;
+        var bw = w * 0.26, bh = h * 0.09;
+        var r = w * 0.44;
+        var cx = x + w / 2, cy = y + bh + r * 1.02;
+        return {
+            body: { cx: cx, cy: cy, r: r },
+            button: { x: cx - bw / 2, y: y, w: bw, h: bh },
+            screen: { x: cx - r * 0.72, y: cy - r * 0.26, w: r * 1.44, h: r * 0.52 },
+            box: { x: x, y: y, w: w, h: h }
+        };
+    }
+
+    function text(time) {
+        var s = Math.max(0, Math.min(5999.99, time || 0));
+        var m = Math.floor(s / 60), rest = s - m * 60;
+        var sec = rest.toFixed(2);
+        if (rest < 10) sec = '0' + sec;
+        return m + ':' + sec;
+    }
+
+    function draw(ctx, box, props) {
+        props = props || {};
+        var t = window.SKUU_TOKENS.apparatus;
+        var ui = window.SKUU_TOKENS.interface;
+        var shapes = window.SKUU_LAB.shapes;
+        var L = layout(box);
+        var b = L.body;
+        ctx.save();
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = t.glassOutline;
+        ctx.lineWidth = 1.5;
+
+        // The button and its stem (lower while pressed)
+        var push = props.pressed ? L.button.h * 0.35 : 0;
+        ctx.fillStyle = t.stopwatchButton;
+        ctx.beginPath();
+        shapes.roundedRect(ctx, L.button.x, L.button.y + push, L.button.w, L.button.h, L.button.h * 0.3);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillRect(b.cx - L.button.w * 0.18, L.button.y + L.button.h + push * 0.5, L.button.w * 0.36, b.cy - b.r - L.button.y - L.button.h + 2);
+
+        // The case
+        var g = ctx.createRadialGradient(b.cx - b.r * 0.3, b.cy - b.r * 0.3, b.r * 0.2, b.cx, b.cy, b.r);
+        g.addColorStop(0, t.stopwatchBody);
+        g.addColorStop(1, t.stopwatchBodySide);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(b.cx, b.cy, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // The screen and the reading
+        var sc = L.screen;
+        ctx.fillStyle = t.balanceScreen;
+        ctx.beginPath();
+        shapes.roundedRect(ctx, sc.x, sc.y, sc.w, sc.h, sc.h * 0.2);
+        ctx.fill();
+        var label = text(props.time);
+        var size = sc.h * 0.62;
+        ctx.font = '600 ' + size + 'px ' + ui.fontMono;
+        while (size > MIN_FONT && ctx.measureText(label).width > sc.w * 0.86) { size -= 0.5; ctx.font = '600 ' + size + 'px ' + ui.fontMono; }
+        ctx.fillStyle = t.balanceDigits;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (size >= MIN_FONT) ctx.fillText(label, sc.x + sc.w / 2, sc.y + sc.h / 2 + size * 0.04);
+        // A dot that blinks while it runs
+        if (props.running && Math.floor((props.t || 0) / 400) % 2 === 0) {
+            ctx.beginPath();
+            ctx.arc(sc.x + sc.w * 0.08, sc.y + sc.h * 0.2, Math.max(1.5, sc.h * 0.07), 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.restore();
+    }
+
+    // A short mechanical click as the button is pressed
+    function click() {
+        window.SKUU_LAB.sound.tone({ freq: 3200, to: 1800, time: 0.03, loudness: 0.1, wave: 'square' });
+    }
+
+    window.SKUU_LAB.stopwatch = {
+        title: 'Stopwatch',
+        category: 'measurement',
+        description: 'A digital stopwatch to 0.01 s. Inputs: time (s), running, pressed, t (ms, for the blink). Its sound: sounds.click().',
+        layout: layout,
+        draw: draw,
+        text: text,
+        sounds: { click: click },
+        soundDemos: [{ label: 'Button click', play: function () { click(); } }],
+        specimens: [
+            { label: 'Reset, 0:00.00', props: {} },
+            { label: 'Stopped at 28.46 s', props: { time: 28.46 } },
+            { label: 'Running, 1:05.30', props: { time: 65.3, running: true } },
+            { label: 'Button pressed', props: { time: 3.2, pressed: true } }
+        ]
+    };
+})();
+</script>
+    <script>// Config for the Simple pendulum sim. shell.js reads it through window.SKUU_CONFIG.
+// The id must match the folder name (the slug).
+window.SKUU_CONFIG = {
+    id: 'pendulum',
+    title: {
+        en: 'Simple pendulum',
+        fr: 'Pendule simple'
+    },
+    subject: {
+        en: 'Physics',
+        fr: 'Physique'
+    },
+    description: {
+        en: 'Time a simple pendulum at several lengths, plot T² against l and find g, as in a GCE O Level practical.',
+        fr: 'Chronométrez un pendule simple pour plusieurs longueurs, tracez T² en fonction de l et déterminez g, comme à l’épreuve pratique du GCE O Level.'
+    },
+    version: '1.0.0',
+    // The sim's code, by job, in parts/. The build joins them, in this order, with sim.js last.
+    parts: ['state.js', 'words.js', 'layout.js', 'actions.js', 'flow.js', 'drawing.js',
+        'pointer.js', 'graph.js', 'panel.js', 'results.js'],
+    // The build includes only these (plus everything in core)
+    components: [
+        'fittings/retort-stand',
+        'fittings/pendulum',
+        'measurement/metre-rule',
+        'measurement/stopwatch'
+    ]
+};
+</script>
+    <script>/*
+ * SIMPLE PENDULUM MODEL: the physics of the sim, with no drawing and no page in it.
+ *
+ * GCE O Level Physics: a small bob hangs on a thread from a split cork. For several lengths l
+ * (from the bottom of the cork to the CENTRE of the bob), the learner times a number of
+ * complete oscillations, works out the period T and plots T² against l. The graph is a
+ * straight line through the origin, of gradient 4π²/g, so g = 4π² ÷ gradient.
+ *
+ * What the learner can get wrong, and what it does (mistakes are taught after, never stopped):
+ *   - l measured to the top or the bottom of the bob: every point moves sideways by the bob's
+ *     radius. The line no longer goes through the origin, but its gradient (and g) is unchanged.
+ *   - too few oscillations timed: the learner's own reaction time (about 0.2 s at the start and
+ *     at the stop) is a big share of a short time.
+ *   - oscillations miscounted (often by counting "1" as the bob is let go).
+ *   - a large swing (more than about 15°): the period is a little longer than 2π√(l/g).
+ *   - a line of best fit that does not follow the points.
+ *
+ * Units: cm (lengths, as on the metre rule), s (times), radians (angles), m/s² (g).
+ * In the browser this adds window.SKUU_MODEL; in Node (for the tests) it is require()d.
+ */
+(function (root) {
+  var LIMITS = {
+    g: 9.81,                 // m/s², the true value in the lab
+    minLength: 15,           // cm: the shortest the thread can be pulled through the cork
+    maxLength: 80,           // cm: the longest that fits above the bench
+    bobDiameter: 2.0,        // cm
+    maxAngle: 0.8,           // rad (about 46°): as far as the bob can be pulled aside
+    bigAngle: 15 * Math.PI / 180,   // rad: above this the period is noticeably longer
+    damping: 0.006,          // 1/s: the swing dies away slowly (air)
+    lengthTolerance: 0.3,    // cm: a reading this close counts as right (bob centre by eye)
+    countTolerance: 0.4,     // oscillations: the count may be out by reaction time, not by a swing
+    fewSwings: 10,           // fewer oscillations than this: reaction time spoils the timing
+    readingsNeeded: 5,       // lengths before the graph can be drawn
+    maxReadings: 8,          // rows in the table
+    lineTolerance: 0.06      // the learner's gradient may differ from the best fit by this share
+  };
+  var TARGETS = [30, 40, 50, 60, 70, 80];   // the lengths the card suggests, in order
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  // The period, in s, of a pendulum of length l cm, let go from angle theta (rad).
+  // 2π√(l/g) for a small swing, a little longer for a big one (the first two terms of the series).
+  function period(lengthCm, theta) {
+    var t0 = 2 * Math.PI * Math.sqrt((lengthCm / 100) / LIMITS.g);
+    var a = Math.abs(theta || 0);
+    return t0 * (1 + a * a / 16 + 11 * Math.pow(a, 4) / 3072);
+  }
+
+  // The angle of the swing, t seconds after the bob was let go from theta0
+  function angleAt(t, theta0, T) {
+    return theta0 * Math.exp(-LIMITS.damping * t) * Math.cos(2 * Math.PI * t / T);
+  }
+
+  // How many oscillations really happened in a timing of t seconds
+  function oscillations(t, T) { return T > 0 ? t / T : 0; }
+
+  // The length the learner typed, against the true one (to the centre of the bob)
+  //   'ok', 'top' (measured to the top of the bob), 'bottom', 'misread', or 'none'
+  function checkLength(typed, trueCentre) {
+    if (typed === null || typed === undefined || !isFinite(typed)) return 'none';
+    var r = LIMITS.bobDiameter / 2, tol = LIMITS.lengthTolerance;
+    if (Math.abs(typed - trueCentre) <= tol) return 'ok';
+    if (Math.abs(typed - (trueCentre - r)) <= tol) return 'top';
+    if (Math.abs(typed - (trueCentre + r)) <= tol) return 'bottom';
+    return 'misread';
+  }
+
+  // The count the learner typed, against what the stopwatch really timed
+  function checkCount(n, t, T) {
+    return Math.abs(n - oscillations(t, T)) <= LIMITS.countTolerance;
+  }
+
+  // A number as the learner typed it ("50,3" or "50.3"), or null
+  function parseNumber(text) {
+    if (text === null || text === undefined) return null;
+    var s = String(text).trim().replace(',', '.');
+    if (!/^[0-9]*\.?[0-9]+$|^[0-9]+\.$/.test(s)) return null;
+    var v = Number(s);
+    return isFinite(v) ? v : null;
+  }
+
+  // A whole number of oscillations, or null
+  function parseCount(text) {
+    var v = parseNumber(text);
+    return v !== null && v >= 1 && v === Math.floor(v) ? v : null;
+  }
+
+  // A row of the results table: what the learner typed and what really happened.
+  //   row = { l: typed cm or null, n: typed count or null, lTrue: cm, angle: rad,
+  //           times: [s, ...], periods: [true period of each timing, s] }
+  // The period the learner gets from it: the mean time divided by n.
+  function meanTime(row) {
+    if (!row.times.length) return null;
+    return row.times.reduce(function (a, b) { return a + b; }, 0) / row.times.length;
+  }
+
+  function rowPeriod(row) {
+    var t = meanTime(row);
+    return t !== null && row.n ? t / row.n : null;
+  }
+
+  // A row ready for the graph: a length, a count and at least one timing
+  function rowComplete(row) {
+    return row.l !== null && row.l > 0 && row.n !== null && row.times.length > 0;
+  }
+
+  // What went wrong in a row, as a list of mistake keys (empty if nothing)
+  function rowMistakes(row) {
+    var out = [];
+    var len = checkLength(row.l, row.lTrue);
+    if (len === 'top') out.push('lengthTop');
+    else if (len === 'bottom') out.push('lengthBottom');
+    else if (len === 'misread') out.push('lengthMisread');
+    if (row.n !== null) {
+      var miscounted = row.times.some(function (t, i) { return !checkCount(row.n, t, row.periods[i]); });
+      if (miscounted) out.push('miscount');
+      if (row.n < LIMITS.fewSwings) out.push('fewSwings');
+    }
+    if (Math.abs(row.angle) > LIMITS.bigAngle) out.push('bigAngle');
+    return out;
+  }
+
+  // The points of the graph: l (cm) against T² (s²), from what the learner recorded
+  function points(rows) {
+    return rows.filter(rowComplete).map(function (row) {
+      var T = rowPeriod(row);
+      return { x: row.l, y: T * T };
+    });
+  }
+
+  // The least-squares straight line through the points: { m, c } with y = m x + c
+  function bestFit(pts) {
+    var n = pts.length;
+    if (n < 2) return null;
+    var sx = 0, sy = 0, sxx = 0, sxy = 0;
+    pts.forEach(function (p) { sx += p.x; sy += p.y; sxx += p.x * p.x; sxy += p.x * p.y; });
+    var d = n * sxx - sx * sx;
+    if (!d) return null;
+    var m = (n * sxy - sx * sy) / d;
+    return { m: m, c: (sy - m * sx) / n };
+  }
+
+  // The line through two points (the ends the learner dragged)
+  function lineThrough(a, b) {
+    if (b.x === a.x) return null;
+    var m = (b.y - a.y) / (b.x - a.x);
+    return { m: m, c: a.y - m * a.x };
+  }
+
+  // g, in m/s², from a gradient of T² against l in s² per cm
+  function gFromGradient(m) {
+    return m > 0 ? 4 * Math.PI * Math.PI / (m * 100) : null;
+  }
+
+  // Is the learner's line a fair line of best fit through their points?
+  function lineFair(line, pts) {
+    var fit = bestFit(pts);
+    if (!line || !fit || fit.m <= 0) return false;
+    return Math.abs(line.m - fit.m) / fit.m <= LIMITS.lineTolerance;
+  }
+
+  // The length the card asks for next: the first target not yet used (within 3 cm)
+  function nextTarget(usedLengths) {
+    for (var i = 0; i < TARGETS.length; i++) {
+      var taken = usedLengths.some(function (l) { return Math.abs(l - TARGETS[i]) < 3; });
+      if (!taken) return TARGETS[i];
+    }
+    return null;
+  }
+
+  // Check every parameter from the teacher or the app; keep only good values
+  //   readings=6  lengths needed before the graph (5 to 8)
+  //   locked=1    the teacher has set the experiment up
+  function normaliseParams(raw) {
+    raw = raw || {};
+    var out = { readings: LIMITS.readingsNeeded, locked: false, warnings: [] };
+    if (raw.readings !== undefined && raw.readings !== '') {
+      var n = Number(raw.readings);
+      if (isFinite(n) && n === Math.floor(n) && n >= 5 && n <= LIMITS.maxReadings) out.readings = n;
+      else out.warnings.push('readings must be a whole number from 5 to ' + LIMITS.maxReadings);
+    }
+    out.locked = raw.locked === true || raw.locked === '1' || raw.locked === 'true' || raw.locked === 1;
+    return out;
+  }
+
+  var model = {
+    LIMITS: LIMITS,
+    TARGETS: TARGETS,
+    clamp: clamp,
+    period: period,
+    angleAt: angleAt,
+    oscillations: oscillations,
+    checkLength: checkLength,
+    checkCount: checkCount,
+    parseNumber: parseNumber,
+    parseCount: parseCount,
+    meanTime: meanTime,
+    rowPeriod: rowPeriod,
+    rowComplete: rowComplete,
+    rowMistakes: rowMistakes,
+    points: points,
+    bestFit: bestFit,
+    lineThrough: lineThrough,
+    gFromGradient: gFromGradient,
+    lineFair: lineFair,
+    nextTarget: nextTarget,
+    normaliseParams: normaliseParams
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = model;
+  } else {
+    root.SKUU_MODEL = model;
+  }
+})(typeof window !== 'undefined' ? window : this);
+
+(function () {
+// ----- part: state.js -----
+// STATE: the constants, everything that can change, and the values worked out from it.
+// Part of the Simple pendulum sim. The build joins every file listed in sim.config.js (parts)
+// into ONE function, in that order, so they share their variables: state, model, LIM, api ...
+// Nothing here leaks into the page.
+
+var model = window.SKUU_MODEL;
+var tokens = window.SKUU_TOKENS;
+var LIM = model.LIMITS;
+var lang = 'en';                 // set by the shell through onLang
+var api = null;                  // what the shell gave us: canvas, redraw, controls, step, t
+var ui = {};                     // the controls we build
+
+var START_LENGTH = 25;           // cm: the thread as the learner finds it
+var MAX_TIMINGS = 2;             // timings per length (the second is optional)
+var RELEASE_DEG = 8;             // the Release button lets the bob go from this angle (a small swing)
+
+// ---------- Teacher settings (from the parameters) ----------
+
+var settings = { readings: LIM.readingsNeeded, locked: false };
+
+// ---------- State: everything that can change, in one place ----------
+
+// A row of the results table. l and n are what the learner typed (text, and the number it
+// reads as); lTrue, the angles and the true periods are what really happened at the bench.
+function freshRow() {
+    return { lText: '', nText: '', l: null, n: null, lTrue: null, angle: 0, times: [], periods: [], adjusted: false };
+}
+
+function freshState() {
+    return {
+        length: START_LENGTH,    // cm, from the bottom of the cork to the centre of the bob
+        swing: null,             // the bob swinging: { theta0, t0 (lab clock when let go), T }
+        held: null,              // the bob in the hand: { angle } (pulled aside) or { length: true }
+        watch: { time: 0, running: false, startAt: 0, passes: 0 },   // passes: the bob through the middle, since it started
+        autoStart: false,        // letting the bob go starts the stopwatch (the Auto-start toggle)
+        showCounter: false,      // the swing counter shows on the bench (the Counter toggle): counting is the learner's
+        rows: [freshRow()],      // the table; the last row is the one being worked on while open
+        open: true,              // the last row is still being worked on
+        phase: 'readings',       // 'readings', 'graph' (drawing the line) or 'done' (g found)
+        line: null,              // the learner's line on the graph: { a: {x, y}, b: {x, y} } in cm and s²
+        result: null,            // once g is found: { m, c, g, fair, fit }
+        message: null            // key of a message to show, or null
+    };
+}
+var state = freshState();
+var simTime = 0;                 // the lab clock, in s: moves while anything moves
+
+function copyOf(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+// ---------- Derived values ----------
+
+function openRow() { return state.open ? state.rows[state.rows.length - 1] : null; }
+function rowIndex(row) { return state.rows.indexOf(row); }
+function completeRows() { return state.rows.filter(model.rowComplete); }
+function enoughRows() { return completeRows().length >= settings.readings; }
+
+// The angle of the bob now, in rad
+function bobAngle() {
+    if (state.held && state.held.angle !== undefined) return state.held.angle;
+    if (!state.swing) return 0;
+    return model.angleAt(simTime - state.swing.t0, state.swing.theta0, state.swing.T);
+}
+
+function swinging() { return !!state.swing && !state.held; }
+function atRest() { return !state.swing && !(state.held && state.held.angle !== undefined); }
+
+// The lengths already used, for the card's next suggestion
+function usedLengths() {
+    return state.rows.filter(function (r) { return r.times.length > 0; }).map(function (r) { return r.lTrue; });
+}
+
+// ----- part: words.js -----
+// WORDS: every text the sim shows, in English and French, and number formatting.
+// Part of the Simple pendulum sim (see parts/state.js). The French terms are to be checked by a teacher.
+
+var STRINGS = {
+    en: {
+        task: 'Find g, the acceleration of free fall, with a simple pendulum. For at least {need} lengths l, time the oscillations and find the period T. Then plot T² against l: the gradient is 4π²/g.',
+        dragHint: 'Drag the bob or the thread sideways to pull the bob aside; let go and it swings. Drag the bob straight up or down to change the length. Press the bob to stop it. Release lets it go from a small angle. Press the stopwatch to start it, and again to stop it; with Auto-start on, letting the bob go starts it. Counter shows or hides a count of the passes through the middle.',
+        lockedNote: 'Your teacher has set up this experiment.',
+        keysTitle: 'Keyboard controls',
+        // the card
+        kicker: 'Simple pendulum',
+        kickerRow: 'Simple pendulum: length {k}',
+        kickerGraph: 'Simple pendulum: the graph',
+        next_length: 'Set the length to about {target} cm',
+        how_length: 'Drag the bob up or down to pull the thread through the cork.',
+        next_lengthAny: 'Set a new length',
+        how_lengthAny: 'Drag the bob up or down to pull the thread through the cork.',
+        next_measure: 'Measure the length l of the pendulum',
+        how_measure: 'Read it on the metre rule and type it in row {k} of the table, in cm.',
+        next_swing: 'Set the pendulum swinging',
+        how_swing: 'Drag the bob (or the thread) to one side and let it go, or press Release.',
+        next_time: 'Time a number of complete oscillations',
+        how_time: 'Press the stopwatch to start it. Count the oscillations, then press it again to stop it.',
+        next_timing: 'Count the complete oscillations',
+        how_timing: 'Press the stopwatch again to stop it.',
+        next_count: 'How many oscillations did you time?',
+        how_count: 'Type the number in row {k} of the table.',
+        next_next: 'Length {k} is done',
+        how_next: 'You may time it again (press the stopwatch: it starts again from zero), or go on to the next length.',
+        next_nextPlot: 'You have enough readings',
+        how_nextPlot: 'Add another length if you like, or plot the graph.',
+        next_plot: 'Plot the graph',
+        how_plot: 'The table is full.',
+        next_full: 'The table is full',
+        how_full: 'Fill in the lengths and counts in the table to plot the graph.',
+        next_graph: 'Draw the line of best fit',
+        how_graph: 'Drag the two ends of the line on the graph in the panel.',
+        next_done: 'g = {g} m/s²',
+        how_done: 'The review under the graph explains your result. Move the line to try again.',
+        nextLength: 'Next length',
+        nextLengthTip: 'This length is done: set the next one',
+        plot: 'Plot the graph',
+        plotTip: 'Plot T² against l and draw the line of best fit',
+        findG: 'Find g from my line',
+        findGTip: 'Work out g from the gradient of your line',
+        more: 'Another length',
+        moreTip: 'Go back to the bench and time another length',
+        // the scene, for screen readers
+        sceneLength: 'The pendulum hangs from a split cork, with the thread {l} cm long to the centre of the bob, beside a metre rule.',
+        sceneSwing: 'It is swinging, let go from {deg}° to the vertical.',
+        sceneRest: 'It hangs at rest; a magnifier shows the rule beside the bob.',
+        sceneWatch: 'The stopwatch reads {s} s.',
+        sceneWatchRunning: 'The stopwatch is running.',
+        // the keyboard controls
+        lengthTitle: 'Length of the thread: {l} cm',
+        watchTitle: 'Stopwatch',
+        counterSwitch: 'Counter',
+        counterOnLabel: 'Counter: on',
+        counterOffLabel: 'Counter: off',
+        counterTip: 'Show or hide the swing counter on the bench. It counts the passes through the middle while the stopwatch runs. On the bench, press Counter.',
+        counterOn: 'The counter shows how many times the bob passes the middle while the stopwatch runs. Two passes make one oscillation.',
+        counterOff: 'The counter is hidden: count the oscillations yourself.',
+        longerTip: 'Let more thread through the cork. On the bench, drag the bob down.',
+        shorterTip: 'Pull the thread up through the cork. On the bench, drag the bob up.',
+        swingTitle: 'Pull the bob aside and let it go, from:',
+        letGoTip: 'Let the bob go from {deg}° to the vertical. On the bench, drag the bob sideways and let go.',
+        stopBob: 'Stop the bob',
+        stopBobTip: 'Catch the bob and hold it still. On the bench, press the bob.',
+        watchStart: 'Start the stopwatch',
+        watchStop: 'Stop the stopwatch',
+        watchTip: 'The stopwatch’s button: start (from zero), then stop. On the bench, press the stopwatch.',
+        lineTitle: 'Move the ends of the line on the graph:',
+        line_aUp: 'Left end up', line_aDown: 'Left end down', line_bUp: 'Right end up', line_bDown: 'Right end down',
+        lineTip: 'Move this end of the line by 0.05 s². On the graph, drag the end.',
+        // messages
+        release: 'Release',
+        releaseTip: 'Let the bob go from {deg}° to the vertical: a small swing. On the bench, press Release.',
+        autoStart: 'Auto-start',
+        autoOnLabel: 'Auto-start: on',
+        autoOffLabel: 'Auto-start: off',
+        autoTip: 'When on, letting the bob go starts the stopwatch from zero. You still stop it yourself. On the bench, press Auto-start.',
+        passesLabel: 'Passes the middle',
+        passesOsc: '= {n} oscillations',
+        passesLine: 'Passes the middle: {n}',
+        reactionNote: 'Why time many oscillations? Each press of the stopwatch is late by your reaction time, about 0.2 s. Over 20 oscillations that error is shared by all 20, so T = t ÷ 20 is 20 times less affected than timing one.',
+        sceneAuto: 'Auto-start is on.',
+        scenePasses: 'The bob has passed the middle {n} times since the stopwatch started.',
+        autoOn: 'Auto-start is on: the stopwatch starts as you let the bob go. Stop it yourself after many oscillations.',
+        autoOff: 'Auto-start is off: press the stopwatch to start it.',
+        stopFirst: 'Stop the bob before you change the length.',
+        timingNotNeeded: 'The readings are done. Press “Another length” to time more.',
+        tableFull: 'The table is full.',
+        twoTimings: 'Two timings of this length are enough. Go on to the next length.',
+        timedNothing: 'The bob was not swinging when the stopwatch started.',
+        lineUphill: 'T² grows with l: your line should go up to the right.',
+        repeatHow: 'Set the length again, then time it.',
+        // the table
+        tableTitle: 'Results',
+        colL: 'l / cm', colN: 'n', colT: 't / s', colPeriod: 'T / s', colT2: 'T² / s²',
+        lFieldTip: 'Length {k}: l in cm, as you read it on the metre rule',
+        nFieldTip: 'Length {k}: the number of complete oscillations you timed',
+        rowOk: 'This row is right',
+        rowBad: 'Something in this row went wrong: see the review',
+        tableNote: 'n oscillations take t seconds, so T = t ÷ n. You need at least {need} lengths for the graph.',
+        // the graph
+        graphTitle: 'Graph of T² against l',
+        graphHintPoints: 'Your points appear here as you fill in the table.',
+        graphHintLine: 'Drag the two ends of the line so it is the best straight line through your points.',
+        axisL: 'l / cm',
+        axisT2: 'T² / s²',
+        graphPoints: 'A graph of T² against l with {n} points.',
+        graphLine: 'Your line crosses the T² axis at {c} s² and has a gradient of {m} s² per cm.',
+        // the result and the review
+        gradientIs: 'The gradient of your line is {m} s²/cm.',
+        gIs: 'g = 4π² ÷ gradient = {g} m/s² (with l changed into metres).',
+        gCompare: 'The accepted value is {true} m/s²: yours is {p} % away.',
+        reviewTitle: 'What to look at',
+        lineBad: 'Your line does not follow your points well. A line of best fit follows the trend of all the points, with about as many above it as below. The best line through your points (dashed) gives g = {g} m/s².',
+        interceptAbove: 'Your points make a line that crosses the T² axis above the origin: every length is a little too short. Measured to the top of the bob? A length error moves the whole line sideways but not its gradient, so g from the gradient is still good. That is why g is found from a graph.',
+        interceptBelow: 'Your points make a line that crosses the T² axis below the origin: every length is a little too long. Measured to the bottom of the bob? A length error moves the whole line sideways but not its gradient, so g from the gradient is still good. That is why g is found from a graph.',
+        reviewRow: 'Length {k} (l = {l} cm)',
+        why_lengthTop: 'You measured l to the top of the bob. The length of a pendulum is to the centre of the bob (its centre of mass): here {lTrue} cm.',
+        why_lengthBottom: 'You measured l to the bottom of the bob. The length of a pendulum is to the centre of the bob (its centre of mass): here {lTrue} cm.',
+        why_lengthMisread: 'The length was {lTrue} cm (to the centre of the bob). Read the rule beside the centre of the bob, with your eye level with it, using the magnifier.',
+        why_miscount: 'You wrote {n} oscillations, but the stopwatch timed about {real}. Count “0” as you start the stopwatch, then 1, 2, 3… each time the bob comes back to the same place, going the same way.',
+        why_fewSwings: 'Only {n} oscillations were timed. You start and stop a stopwatch about 0.2 s late each time, so this timing could be out by about {pc} %. Time at least 20 oscillations, so that error is a small share of the time.',
+        why_bigAngle: 'The bob was let go from about {deg}°. T = 2π√(l/g) is only true for small swings: above about 15° the period is a little longer. Pull the bob aside only a little (about 5 to 10°).',
+        repeat: 'Repeat this length',
+        repeatTip: 'Take this row out and time this length again (you don’t have to)',
+        allGood: 'Your readings and your line are good: nothing to change.',
+        closeButMistakes: 'Your g is close to the accepted value, but a close result is not proof of good technique: the mistakes above would show in another experiment.',
+        repeatNote: 'Repeating a length is up to you: what matters is knowing why it went wrong.'
+    },
+    fr: {
+        task: 'Déterminez g, l’intensité de la pesanteur, avec un pendule simple. Pour au moins {need} longueurs l, chronométrez les oscillations et déduisez la période T. Tracez ensuite T² en fonction de l : la pente vaut 4π²/g.',
+        dragHint: 'Faites glisser la boule ou le fil sur le côté pour écarter la boule ; lâchez et elle oscille. Faites glisser la boule tout droit vers le haut ou le bas pour changer la longueur. Appuyez sur la boule pour l’arrêter. Lâcher la libère depuis un petit angle. Appuyez sur le chronomètre pour le démarrer, puis de nouveau pour l’arrêter ; avec le départ auto activé, lâcher la boule le démarre. Compteur affiche ou masque le nombre de passages au milieu.',
+        lockedNote: 'Votre professeur a préparé cette expérience.',
+        keysTitle: 'Commandes au clavier',
+        kicker: 'Pendule simple',
+        kickerRow: 'Pendule simple : longueur {k}',
+        kickerGraph: 'Pendule simple : le graphique',
+        next_length: 'Réglez la longueur à environ {target} cm',
+        how_length: 'Faites glisser la boule vers le haut ou le bas pour faire passer le fil dans le bouchon.',
+        next_lengthAny: 'Réglez une nouvelle longueur',
+        how_lengthAny: 'Faites glisser la boule vers le haut ou le bas pour faire passer le fil dans le bouchon.',
+        next_measure: 'Mesurez la longueur l du pendule',
+        how_measure: 'Lisez-la sur la règle et notez-la à la ligne {k} du tableau, en cm.',
+        next_swing: 'Faites osciller le pendule',
+        how_swing: 'Écartez la boule (ou le fil) sur le côté et lâchez-la, ou appuyez sur Lâcher.',
+        next_time: 'Chronométrez un nombre d’oscillations complètes',
+        how_time: 'Appuyez sur le chronomètre pour le démarrer. Comptez les oscillations, puis appuyez de nouveau pour l’arrêter.',
+        next_timing: 'Comptez les oscillations complètes',
+        how_timing: 'Appuyez de nouveau sur le chronomètre pour l’arrêter.',
+        next_count: 'Combien d’oscillations avez-vous chronométrées ?',
+        how_count: 'Notez le nombre à la ligne {k} du tableau.',
+        next_next: 'La longueur {k} est faite',
+        how_next: 'Vous pouvez la chronométrer de nouveau (appuyez sur le chronomètre : il repart de zéro), ou passer à la longueur suivante.',
+        next_nextPlot: 'Vous avez assez de mesures',
+        how_nextPlot: 'Ajoutez une longueur si vous voulez, ou tracez le graphique.',
+        next_plot: 'Tracez le graphique',
+        how_plot: 'Le tableau est plein.',
+        next_full: 'Le tableau est plein',
+        how_full: 'Complétez les longueurs et les nombres d’oscillations du tableau pour tracer le graphique.',
+        next_graph: 'Tracez la droite moyenne',
+        how_graph: 'Faites glisser les deux extrémités de la droite sur le graphique, dans le panneau.',
+        next_done: 'g = {g} m/s²',
+        how_done: 'Le bilan sous le graphique explique votre résultat. Déplacez la droite pour réessayer.',
+        nextLength: 'Longueur suivante',
+        nextLengthTip: 'Cette longueur est faite : réglez la suivante',
+        plot: 'Tracer le graphique',
+        plotTip: 'Placer T² en fonction de l et tracer la droite moyenne',
+        findG: 'Calculer g avec ma droite',
+        findGTip: 'Calculer g à partir de la pente de votre droite',
+        more: 'Une autre longueur',
+        moreTip: 'Revenir à la paillasse pour chronométrer une autre longueur',
+        sceneLength: 'Le pendule pend d’un bouchon fendu ; le fil mesure {l} cm jusqu’au centre de la boule, à côté d’une règle d’un mètre.',
+        sceneSwing: 'Il oscille, lâché à {deg}° de la verticale.',
+        sceneRest: 'Il est au repos ; une loupe montre la règle à côté de la boule.',
+        sceneWatch: 'Le chronomètre indique {s} s.',
+        sceneWatchRunning: 'Le chronomètre tourne.',
+        lengthTitle: 'Longueur du fil : {l} cm',
+        watchTitle: 'Chronomètre',
+        counterSwitch: 'Compteur',
+        counterOnLabel: 'Compteur : affiché',
+        counterOffLabel: 'Compteur : masqué',
+        counterTip: 'Afficher ou masquer le compteur d’oscillations sur la paillasse. Il compte les passages au milieu pendant que le chronomètre tourne. Sur la paillasse, appuyez sur Compteur.',
+        counterOn: 'Le compteur indique combien de fois la boule passe au milieu pendant que le chronomètre tourne. Deux passages font une oscillation.',
+        counterOff: 'Le compteur est masqué : comptez les oscillations vous-même.',
+        longerTip: 'Laisser passer plus de fil dans le bouchon. Sur la paillasse, faites glisser la boule vers le bas.',
+        shorterTip: 'Remonter le fil dans le bouchon. Sur la paillasse, faites glisser la boule vers le haut.',
+        swingTitle: 'Écarter la boule et la lâcher, depuis :',
+        letGoTip: 'Lâcher la boule à {deg}° de la verticale. Sur la paillasse, faites glisser la boule sur le côté et lâchez.',
+        stopBob: 'Arrêter la boule',
+        stopBobTip: 'Attraper la boule et la tenir immobile. Sur la paillasse, appuyez sur la boule.',
+        watchStart: 'Démarrer le chronomètre',
+        watchStop: 'Arrêter le chronomètre',
+        watchTip: 'Le bouton du chronomètre : démarrer (depuis zéro), puis arrêter. Sur la paillasse, appuyez sur le chronomètre.',
+        lineTitle: 'Déplacer les extrémités de la droite :',
+        line_aUp: 'Gauche vers le haut', line_aDown: 'Gauche vers le bas', line_bUp: 'Droite vers le haut', line_bDown: 'Droite vers le bas',
+        lineTip: 'Déplacer cette extrémité de 0,05 s². Sur le graphique, faites-la glisser.',
+        release: 'Lâcher',
+        releaseTip: 'Lâcher la boule à {deg}° de la verticale : une petite oscillation. Sur la paillasse, appuyez sur Lâcher.',
+        autoStart: 'Départ auto',
+        autoOnLabel: 'Départ auto : activé',
+        autoOffLabel: 'Départ auto : désactivé',
+        autoTip: 'Activé, lâcher la boule démarre le chronomètre depuis zéro. Vous l’arrêtez vous-même. Sur la paillasse, appuyez sur Départ auto.',
+        passesLabel: 'Passages au milieu',
+        passesOsc: '= {n} oscillations',
+        passesLine: 'Passages au milieu : {n}',
+        reactionNote: 'Pourquoi chronométrer beaucoup d’oscillations ? Chaque appui sur le chronomètre est en retard de votre temps de réaction, environ 0,2 s. Sur 20 oscillations, cette erreur est partagée entre les 20 : T = t ÷ 20 en est 20 fois moins affecté qu’en chronométrant une seule.',
+        sceneAuto: 'Le départ auto est activé.',
+        scenePasses: 'La boule est passée {n} fois au milieu depuis le démarrage du chronomètre.',
+        autoOn: 'Départ auto activé : le chronomètre démarre quand vous lâchez la boule. Arrêtez-le vous-même après beaucoup d’oscillations.',
+        autoOff: 'Départ auto désactivé : appuyez sur le chronomètre pour le démarrer.',
+        stopFirst: 'Arrêtez la boule avant de changer la longueur.',
+        timingNotNeeded: 'Les mesures sont faites. Appuyez sur « Une autre longueur » pour en faire d’autres.',
+        tableFull: 'Le tableau est plein.',
+        twoTimings: 'Deux mesures pour cette longueur suffisent. Passez à la longueur suivante.',
+        timedNothing: 'La boule n’oscillait pas quand le chronomètre a démarré.',
+        lineUphill: 'T² augmente avec l : votre droite doit monter vers la droite.',
+        repeatHow: 'Réglez de nouveau la longueur, puis chronométrez.',
+        tableTitle: 'Résultats',
+        colL: 'l / cm', colN: 'n', colT: 't / s', colPeriod: 'T / s', colT2: 'T² / s²',
+        lFieldTip: 'Longueur {k} : l en cm, lue sur la règle',
+        nFieldTip: 'Longueur {k} : le nombre d’oscillations complètes chronométrées',
+        rowOk: 'Cette ligne est juste',
+        rowBad: 'Quelque chose s’est mal passé dans cette ligne : voyez le bilan',
+        tableNote: 'n oscillations durent t secondes, donc T = t ÷ n. Il faut au moins {need} longueurs pour le graphique.',
+        graphTitle: 'Graphique de T² en fonction de l',
+        graphHintPoints: 'Vos points s’affichent ici à mesure que vous remplissez le tableau.',
+        graphHintLine: 'Faites glisser les deux extrémités pour que la droite passe au mieux par vos points.',
+        axisL: 'l / cm',
+        axisT2: 'T² / s²',
+        graphPoints: 'Un graphique de T² en fonction de l avec {n} points.',
+        graphLine: 'Votre droite coupe l’axe de T² à {c} s² et a une pente de {m} s² par cm.',
+        gradientIs: 'La pente de votre droite est {m} s²/cm.',
+        gIs: 'g = 4π² ÷ pente = {g} m/s² (avec l converti en mètres).',
+        gCompare: 'La valeur admise est {true} m/s² : la vôtre s’en écarte de {p} %.',
+        reviewTitle: 'Ce qu’il faut regarder',
+        lineBad: 'Votre droite ne suit pas bien vos points. Une droite moyenne suit l’ensemble des points, avec à peu près autant de points au-dessus qu’en dessous. La meilleure droite passant par vos points (en pointillés) donne g = {g} m/s².',
+        interceptAbove: 'Vos points donnent une droite qui coupe l’axe de T² au-dessus de l’origine : chaque longueur est un peu trop courte. Mesurée jusqu’au haut de la boule ? Une erreur sur la longueur déplace toute la droite sur le côté sans changer sa pente : g, tiré de la pente, reste bon. C’est pour cela qu’on détermine g avec un graphique.',
+        interceptBelow: 'Vos points donnent une droite qui coupe l’axe de T² en dessous de l’origine : chaque longueur est un peu trop longue. Mesurée jusqu’au bas de la boule ? Une erreur sur la longueur déplace toute la droite sur le côté sans changer sa pente : g, tiré de la pente, reste bon. C’est pour cela qu’on détermine g avec un graphique.',
+        reviewRow: 'Longueur {k} (l = {l} cm)',
+        why_lengthTop: 'Vous avez mesuré l jusqu’au haut de la boule. La longueur d’un pendule se mesure jusqu’au centre de la boule (son centre de gravité) : ici {lTrue} cm.',
+        why_lengthBottom: 'Vous avez mesuré l jusqu’au bas de la boule. La longueur d’un pendule se mesure jusqu’au centre de la boule (son centre de gravité) : ici {lTrue} cm.',
+        why_lengthMisread: 'La longueur était {lTrue} cm (jusqu’au centre de la boule). Lisez la règle en face du centre de la boule, l’œil à sa hauteur, avec la loupe.',
+        why_miscount: 'Vous avez noté {n} oscillations, mais le chronomètre en a mesuré environ {real}. Comptez « 0 » en démarrant le chronomètre, puis 1, 2, 3… chaque fois que la boule repasse au même endroit, dans le même sens.',
+        why_fewSwings: 'Seulement {n} oscillations ont été chronométrées. On démarre et on arrête un chronomètre avec environ 0,2 s de retard chaque fois : cette mesure peut être fausse d’environ {pc} %. Chronométrez au moins 20 oscillations, pour que cette erreur pèse peu.',
+        why_bigAngle: 'La boule a été lâchée à environ {deg}°. T = 2π√(l/g) n’est vrai que pour de petites oscillations : au-delà de 15° environ, la période est un peu plus longue. Écartez peu la boule (5 à 10° environ).',
+        repeat: 'Refaire cette longueur',
+        repeatTip: 'Retirer cette ligne et chronométrer de nouveau cette longueur (ce n’est pas obligatoire)',
+        allGood: 'Vos mesures et votre droite sont bonnes : rien à changer.',
+        closeButMistakes: 'Votre g est proche de la valeur admise, mais un résultat proche ne prouve pas une bonne technique : les erreurs ci-dessus se verraient dans une autre expérience.',
+        repeatNote: 'Refaire une longueur est votre choix : l’important est de comprendre ce qui n’allait pas.'
+    }
+};
+
+// A number with a fixed number of decimals, in the language's style (50.3, 50,3)
+function fmt(value, decimals) {
+    var text = Number(value).toFixed(decimals);
+    return lang === 'fr' ? text.replace('.', ',') : text;
+}
+
+// Fill {name} holes in a sentence
+function fill(text, values) {
+    return text.replace(/\{(\w+)\}/g, function (m, k) { return values[k] !== undefined ? values[k] : m; });
+}
+
+// ----- part: layout.js -----
+// LAYOUT: where everything goes on the bench, worked out from the canvas size.
+// Part of the Simple pendulum sim (see parts/state.js).
+//
+// Left to right: the retort stand, its clamp holding the split cork, the pendulum hanging
+// from it, the metre rule hanging beside the thread (0 at the bottom of the cork), and a
+// magnifier on the rule at the height of the bob. The stopwatch stands on the bench: under the
+// step card on a wide bench, at the left on a narrow one.
+
+var lastLayout = null;
+
+function sceneLayout(w, h) {
+    var lab = window.SKUU_LAB;
+    var L = { w: w, h: h };
+    L.benchY = Math.round(h * 0.9);
+    L.benchTop = Math.max(6, h * 0.02);
+    var wide = w > 560;
+
+    // On a wide bench the step card covers the top right (at most 300px or 46% wide:
+    // parts/panel.js, shell.css): the pendulum, its rule and the magnifier keep left of it
+    L.lensR = Math.max(44, Math.min(78, Math.min(w, h) * 0.14));
+    L.ruleW = Math.max(22, Math.min(32, w * 0.035));
+    var free = wide ? w - Math.min(300, w * 0.46) - 16 : w;
+    var rightOfPivot = 11 + L.ruleW + 10 + L.lensR * 2 + 8;
+
+    // The pendulum: the point of suspension, and how many pixels a centimetre is
+    var px = wide ? Math.min(w * 0.3, free - rightOfPivot) : w * 0.42;
+    L.pivot = { x: Math.round(px), y: Math.round(Math.max(28, h * 0.07)) };
+    L.pxPerCm = (L.benchY - 10 - L.pivot.y) / (LIM.maxLength + LIM.bobDiameter);
+    L.bobR = LIM.bobDiameter / 2 * L.pxPerCm;
+    L.bobDrawR = Math.max(5, L.bobR);            // never too small to see and catch
+    L.penBox = { x: L.pivot.x - 40, y: L.pivot.y, w: 80, h: L.benchY - L.pivot.y };
+
+    // The stand: its clamp's jaws on the pivot
+    var reach = Math.min(w * 0.16, 110, L.pivot.x * 0.7);
+    L.standBox = { x: L.pivot.x - reach / 0.85, y: L.pivot.y - 24, w: reach / 0.85, h: L.benchY - L.pivot.y + 24 };
+    L.clampAt = 16 / L.standBox.h;
+
+    // The metre rule beside the thread, 0 at the bottom of the cork
+    L.ruleBox = { x: L.pivot.x + Math.max(L.bobDrawR, 6) + 5, y: L.pivot.y, w: L.ruleW, h: L.benchY - L.pivot.y };
+    L.ruleTo = L.ruleBox.h / L.pxPerCm;
+
+    // The magnifier on the rule: shows 2.4 cm either side of where it looks, so the millimetre
+    // marks and the bob's edges can be read
+    L.lensSpan = 2.4;
+    L.lensX = L.ruleBox.x + L.ruleW + L.lensR + 10;
+
+    // The stopwatch on the bench: right of the magnifier (under the card) on a wide bench,
+    // at the left on a narrow one
+    var sw = Math.max(64, Math.min(wide ? 130 : 96, w * 0.2, h * 0.24));
+    var sx = wide ? Math.min(L.lensX + L.lensR + 16, w - sw - 8) : 8;
+    L.watchBox = { x: sx, y: L.benchY - sw / 0.82, w: sw, h: sw / 0.82 };
+    L.watch = lab.stopwatch.layout(L.watchBox);
+    toolsLayout(L, wide);
+    return L;
+}
+
+// The bench's own buttons, by the stopwatch: the swing counter (only while its toggle is on),
+// Release, Auto-start and the Counter toggle. Right of the stopwatch where there is room (a
+// wide bench), else stacked above it, kept left of the stand. Each is at least 36px tall, so
+// a finger finds it.
+function toolsLayout(L, wide) {
+    var wb = L.watchBox;
+    var btnH = Math.round(model.clamp(L.h * 0.07, 36, 46));
+    var countH = Math.round(btnH * 1.35);
+    var gap = 8;
+    var x, y, colW;
+    var roomRight = L.w - (wb.x + wb.w) - 20;
+    if (wide && roomRight >= 110) {
+        x = wb.x + wb.w + 12;
+        colW = Math.min(160, roomRight);
+        y = L.benchY - 4 - (btnH * 3 + gap * 2);
+        // The counter goes above the buttons, so they stay where they are when it shows
+        L.counterBox = { x: x, y: y - gap - countH, w: colW, h: countH };
+    } else {
+        // Above the stopwatch, with the counter on one line along the front of the bench
+        x = wb.x;
+        colW = Math.max(wb.w, Math.min(130, L.standBox.x - 8 - x));
+        if (wide) colW = Math.max(wb.w, 110);
+        x = Math.min(x, L.w - 8 - colW);
+        y = wb.y - gap - (btnH * 3 + gap * 2);
+        var frontY = L.benchY + L.benchTop + 3;
+        L.counterBox = { x: 8, y: frontY, w: L.w - 16, h: Math.max(20, L.h - frontY - 3), inline: true };
+    }
+    L.releaseBox = { x: x, y: y, w: colW, h: btnH };
+    L.autoBox = { x: x, y: y + btnH + gap, w: colW, h: btnH };
+    L.counterToggleBox = { x: x, y: y + (btnH + gap) * 2, w: colW, h: btnH };
+}
+
+// Where the bob is now (its centre), for a length in cm and an angle
+function bobAt(L, lengthCm, angle) {
+    var len = lengthCm * L.pxPerCm;
+    return { x: L.pivot.x + Math.sin(angle) * len, y: L.pivot.y + Math.cos(angle) * len, r: L.bobDrawR };
+}
+
+// The magnifier's circle, at the height of the bob (kept on the canvas)
+function lensBox(L) {
+    var y = model.clamp(L.pivot.y + state.length * L.pxPerCm, L.lensR + 4, L.benchY - L.lensR - 4);
+    return { x: L.lensX - L.lensR, y: y - L.lensR, w: L.lensR * 2, h: L.lensR * 2, cx: L.lensX, cy: y, r: L.lensR };
+}
+
+// ----- part: actions.js -----
+// ACTIONS: everything the learner does at the bench. The pointer (parts/pointer.js) and the
+// panel's buttons (parts/panel.js) both call these, so the mouse, a finger and the keyboard
+// all do the same thing.
+// Part of the Simple pendulum sim (see parts/state.js).
+//
+// Nothing here stops a careless step: a big swing, a short timing, a length changed after it
+// was measured. They all work, as in a real lab, and the review explains them after.
+
+function clock() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+}
+
+var messageAt = 0;          // when the message was said: the bench shows it for a while
+var MESSAGE_TIME = 6000;
+
+// A message: a key, with values for its {holes}
+function say(key, values) {
+    state.message = key ? { key: key, values: values || {} } : null;
+    messageAt = clock();
+    refresh();
+    if (key && api) setTimeout(api.redraw, MESSAGE_TIME + 50);
+}
+
+function messageText(t) {
+    var m = state.message;
+    return m ? fill(t(m.key), m.values) : '';
+}
+
+// The table changed: a g found before no longer stands
+function tableChanged() {
+    if (state.phase === 'done') { state.phase = 'graph'; state.result = null; }
+}
+
+// ---------- The rows ----------
+
+// A new row to work on, at the end of the table, if there is room
+function newRow() {
+    if (state.rows.length >= LIM.maxReadings) { state.open = false; return null; }
+    state.rows.push(freshRow());
+    state.open = true;
+    tableChanged();
+    return openRow();
+}
+
+// The row a timing goes into: the open one, or a new one if the length has changed since
+// that row was timed (a row is one length)
+function rowForTiming() {
+    var r = openRow();
+    if (r && r.times.length && Math.abs(r.lTrue - state.length) > 0.05) { state.open = false; r = null; }
+    if (r && r.times.length >= MAX_TIMINGS) return null;
+    return r || newRow();
+}
+
+// ---------- The thread's length ----------
+
+// Pull the thread through the cork: a new length (cm, to the bob's centre)
+function setLength(cm) {
+    if (!atRest()) { say('stopFirst'); return; }
+    var next = Math.round(model.clamp(cm, LIM.minLength, LIM.maxLength) * 10) / 10;
+    if (next === state.length) return;
+    state.length = next;
+    var r = openRow();
+    // A row already timed belongs to its length: the next length gets a new row
+    if (r && r.times.length) { state.open = false; r = newRow(); }
+    else if (!r && state.phase === 'readings') r = newRow();
+    if (r) r.adjusted = true;
+    refresh();
+    api.redraw();
+}
+
+// ---------- The swing ----------
+
+// Let the bob go from an angle (rad)
+function letGo(angle) {
+    var a = model.clamp(angle, -LIM.maxAngle, LIM.maxAngle);
+    state.held = null;
+    if (Math.abs(a) < 0.005) { state.swing = null; refresh(); api.redraw(); return; }
+    state.swing = { theta0: a, t0: simTime, T: model.period(state.length, a) };
+    say(null);
+    // Auto-start: the stopwatch starts from zero as the bob goes
+    if (state.autoStart && !state.watch.running) pressWatch();
+    startLoop();
+}
+
+// The Release button: the bob goes from a small angle (caught first if it was swinging)
+function releaseBob() {
+    toolPressed = { what: 'release', until: clock() + 160 };
+    if (swinging()) stopBob();
+    letGo(RELEASE_DEG * Math.PI / 180);
+    refresh();
+    api.redraw();
+}
+
+// The Auto-start toggle
+function toggleAutoStart() {
+    toolPressed = { what: 'auto', until: clock() + 160 };
+    state.autoStart = !state.autoStart;
+    say(state.autoStart ? 'autoOn' : 'autoOff');
+    startLoop();
+    api.redraw();
+}
+// The Counter toggle: shows or hides the swing counter (it counts either way)
+function toggleCounter() {
+    toolPressed = { what: 'counterToggle', until: clock() + 160 };
+    state.showCounter = !state.showCounter;
+    say(state.showCounter ? 'counterOn' : 'counterOff');
+    startLoop();
+    refresh();
+    api.redraw();
+}
+var toolPressed = { what: null, until: 0 };
+
+// Catch the bob and hold it still
+function stopBob() {
+    state.swing = null;
+    state.held = null;
+    refresh();
+    api.redraw();
+}
+
+// ---------- The stopwatch ----------
+
+// One press of the stopwatch's button: start or stop. Starting always counts from zero, so a
+// new timing needs one press, not a reset first (the last time is already in the table).
+function pressWatch() {
+    var w = state.watch;
+    window.SKUU_LAB.stopwatch.sounds.click();
+    watchPressedUntil = clock() + 160;
+    if (w.running) {
+        w.running = false;
+        w.time = simTime - w.startAt;
+        recordTiming(w.time);
+    } else {
+        w.time = 0;
+        w.passes = 0;
+        w.running = true;
+        w.startAt = simTime;
+        w.angleAtStart = swinging() ? Math.abs(state.swing.theta0) : 0;
+        w.T = swinging() ? state.swing.T : 0;
+        startLoop();
+    }
+    refresh();
+    api.redraw();
+}
+var watchPressedUntil = 0;
+
+// A timing ends: it goes into the table, with what really happened (for the check)
+function recordTiming(t) {
+    if (state.phase !== 'readings') { say('timingNotNeeded'); return; }
+    var r = rowForTiming();
+    if (!r) { say(state.rows.length >= LIM.maxReadings && !state.open ? 'tableFull' : 'twoTimings'); return; }
+    r.lTrue = state.length;
+    r.times.push(Math.round(t * 100) / 100);
+    // The stopwatch timed the swing that was going when it started (or nothing, if none was)
+    r.periods.push(state.watch.T || 0);
+    r.angle = Math.max(r.angle, state.watch.angleAtStart || 0);
+    tableChanged();
+    if (!state.watch.T) say('timedNothing');
+}
+
+// ---------- The card's declarations ----------
+
+// "Next length": this row is done, the next one opens
+function nextLength() {
+    var r = openRow();
+    if (r && !r.times.length) return;
+    state.open = false;
+    if (!newRow()) { say('tableFull'); }
+    refresh();
+}
+
+// "Plot the graph": the readings are done; the line starts flat, through the middle
+function toGraph() {
+    if (!enoughRows()) return;
+    var r = openRow();
+    if (r && !r.times.length) { state.rows.pop(); }
+    state.open = false;
+    state.phase = 'graph';
+    if (!state.line) state.line = startLine();
+    refresh();
+}
+
+// "Another length": back to the bench from the graph
+function moreReadings() {
+    if (state.rows.length >= LIM.maxReadings) { say('tableFull'); return; }
+    state.phase = 'readings';
+    state.result = null;
+    newRow();
+    refresh();
+}
+
+// "Find g from my line"
+function findG() {
+    var line = model.lineThrough(state.line.a, state.line.b);
+    var pts = model.points(state.rows);
+    var fit = model.bestFit(pts);
+    if (!line || line.m <= 0) { say('lineUphill'); return; }
+    state.result = { m: line.m, c: line.c, g: model.gFromGradient(line.m), fair: model.lineFair(line, pts), fit: fit };
+    state.phase = 'done';
+    refresh();
+}
+
+// "Repeat this length" (offered in the review, never required): the row goes, and a new one
+// opens for the learner to set the length again
+function repeatRow(i) {
+    state.rows.splice(i, 1);
+    state.phase = 'readings';
+    state.result = null;
+    state.open = false;
+    newRow();
+    say('repeatHow');
+}
+
+// ----- part: flow.js -----
+// FLOW: everything that moves by itself: the bob swinging and the stopwatch counting.
+// Part of the Simple pendulum sim (see parts/state.js).
+//
+// One loop runs once per screen frame while anything moves, and stops when all is still.
+// The lab clock (simTime) only moves here, so the tests can run it on without waiting.
+
+var running = false;
+var lastTick = 0;
+var lastShown = '';
+
+var passFlashUntil = 0;   // the counter flashes as the bob passes the middle
+
+// How many times the bob has passed the middle (the vertical) since it was let go, at lab
+// time t. It swings as cos(2πt/T), so it passes at T/4, 3T/4, 5T/4 ...
+function passesBy(t) {
+    var s = state.swing;
+    if (!s) return 0;
+    var k = (t - s.t0 - s.T / 4) / (s.T / 2);
+    return k < 0 ? 0 : Math.floor(k) + 1;
+}
+
+// Run dt seconds of lab time
+function flowStep(dt) {
+    var before = passesBy(simTime);
+    simTime += dt;
+    // The counter counts the passes while the stopwatch runs
+    if (state.watch.running && swinging()) {
+        var n = passesBy(simTime) - before;
+        if (n > 0) { state.watch.passes += n; passFlashUntil = clock() + 180; }
+    }
+    // A swing that has died away is at rest
+    if (state.swing && Math.abs(state.swing.theta0) * Math.exp(-LIM.damping * (simTime - state.swing.t0)) < 0.002) state.swing = null;
+}
+
+function busy(now) {
+    return swinging() || state.watch.running || now < watchPressedUntil || now < toolPressed.until;
+}
+
+function tick() {
+    var now = clock();
+    var dt = Math.min(0.1, (now - lastTick) / 1000);   // never a big jump (after the tab was hidden)
+    lastTick = now;
+    flowStep(dt);
+    // The panel only needs rewriting when a whole second has gone (the description says the time)
+    var shown = state.watch.running ? Math.floor(simTime - state.watch.startAt) : -1;
+    if (shown !== lastShown) { lastShown = shown; refresh(); }
+    api.redraw();
+    if (busy(now) && window.requestAnimationFrame) window.requestAnimationFrame(tick);
+    else { running = false; refresh(); api.redraw(); }
+}
+
+function startLoop() {
+    if (running || !window.requestAnimationFrame) return;
+    running = true;
+    lastTick = clock();
+    window.requestAnimationFrame(tick);
+}
+
+// The stopwatch's reading now
+function watchTime() {
+    return state.watch.running ? simTime - state.watch.startAt : state.watch.time;
+}
+
+// ----- part: drawing.js -----
+// DRAWING: the bench and everything on it, once per frame.
+// Part of the Simple pendulum sim (see parts/state.js). The equipment draws itself
+// (lab-components); this part only says where, and in what state.
+
+function drawBench(ctx, L) {
+    var t = tokens.apparatus;
+    ctx.save();
+    ctx.fillStyle = t.benchTop;
+    ctx.fillRect(0, L.benchY, L.w, L.benchTop);
+    ctx.fillStyle = t.benchFront;
+    ctx.fillRect(0, L.benchY + L.benchTop, L.w, L.h - L.benchY - L.benchTop);
+    ctx.strokeStyle = t.glassOutline;
+    ctx.lineWidth = parseFloat(t.outlineWidth);
+    ctx.beginPath();
+    ctx.moveTo(0, L.benchY);
+    ctx.lineTo(L.w, L.benchY);
+    ctx.stroke();
+    ctx.restore();
+}
+
+// The magnifier: the rule and the bob up close, as they hang now. It helps to read the rule;
+// it does not read it for the learner (no line at the centre of the bob).
+function drawLens(ctx, L) {
+    var lab = window.SKUU_LAB;
+    var b = lensBox(L);
+    var zoom = b.r / L.lensSpan;                     // px per cm inside the lens
+    var centreCm = state.length;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(b.cx, b.cy, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = tokens.interface.surface;
+    ctx.fill();
+    ctx.clip();
+    // In the lens, the thread is at the left and the rule beside it, as on the bench
+    var threadX = b.cx - b.r * 0.38;
+    var top = b.cy - centreCm * zoom;                // where 0 cm (the pivot) would be
+    lab.metreRule.draw(ctx, { x: threadX + zoom + 4, y: top, w: b.r * 0.75, h: L.ruleTo * zoom },
+        { from: 0, to: L.ruleTo, clip: { y0: b.cy - b.r, y1: b.cy + b.r } });
+    lab.pendulum.draw(ctx, { x: threadX - 40, y: top, w: 80, h: 10 },
+        { length: centreCm * zoom, bobR: LIM.bobDiameter / 2 * zoom, angle: 0, cork: false });
+    ctx.restore();
+    // The frame
+    ctx.save();
+    ctx.strokeStyle = tokens.apparatus.glassOutline;
+    ctx.lineWidth = Math.max(2, b.r * 0.07);
+    ctx.beginPath();
+    ctx.arc(b.cx, b.cy, b.r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+}
+
+function drawPlumb(ctx, L) {
+    ctx.save();
+    ctx.strokeStyle = tokens.interface.textMuted;
+    ctx.globalAlpha = 0.6;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 5]);
+    ctx.beginPath();
+    ctx.moveTo(L.pivot.x, L.pivot.y);
+    ctx.lineTo(L.pivot.x, L.pivot.y + state.length * L.pxPerCm + L.bobDrawR);
+    ctx.stroke();
+    ctx.restore();
+}
+
+function draw(ctx, w, h) {
+    var lab = window.SKUU_LAB;
+    var L = sceneLayout(w, h);
+    lastLayout = L;
+    var now = clock();
+
+    drawBench(ctx, L);
+    lab.retortStand.draw(ctx, L.standBox, { clampAt: L.clampAt, holdW: Math.max(10, L.bobDrawR * 1.8) });
+    lab.metreRule.draw(ctx, L.ruleBox, { from: 0, to: L.ruleTo });
+    // While the bob is pulled aside: a faint plumb line from the cork, to see how far it is
+    if (state.held && state.held.angle !== undefined) drawPlumb(ctx, L);
+    lab.pendulum.draw(ctx, L.penBox, { length: state.length * L.pxPerCm, bobR: L.bobDrawR, angle: bobAngle() });
+    if (atRest() && !(state.held && state.held.length)) drawLens(ctx, L);
+    lab.stopwatch.draw(ctx, L.watchBox, { time: watchTime(), running: state.watch.running, pressed: now < watchPressedUntil, t: now });
+
+    drawTools(ctx, L, now);
+    drawMessage(ctx, L, now);
+}
+
+// ---------- The bench's buttons: the counter, Release, Auto-start and the Counter toggle ----------
+
+// The biggest font (px, at most max) that fits the text in width
+function fitFont(ctx, text, width, max, weight) {
+    var size = max;
+    ctx.font = weight + ' ' + size + 'px ' + tokens.interface.fontStack;
+    while (size > 9 && ctx.measureText(text).width > width) {
+        size -= 0.5;
+        ctx.font = weight + ' ' + size + 'px ' + tokens.interface.fontStack;
+    }
+    return size;
+}
+
+function toolFrame(ctx, b, fill, stroke, pressed) {
+    var ui = tokens.interface;
+    var dy = pressed ? 2 : 0;
+    ctx.fillStyle = fill;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    window.SKUU_LAB.shapes.roundedRect(ctx, b.x, b.y + dy, b.w, b.h - dy, parseFloat(ui.radius));
+    ctx.fill();
+    ctx.stroke();
+    return dy;
+}
+
+// Half oscillations as a number with ½ (7 passes: 3½)
+function halves(passes) {
+    var whole = Math.floor(passes / 2);
+    return passes % 2 ? (whole ? whole + '½' : '½') : String(whole);
+}
+
+function drawTools(ctx, L, now) {
+    if (!api) return;
+    var t = api.t, ui = tokens.interface;
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // The counter (while its toggle is on): passes through the middle since the stopwatch
+    // started, and what they make
+    if (state.showCounter) drawCounter(ctx, L, now);
+
+    // Release
+    var r = L.releaseBox;
+    var dy = toolFrame(ctx, r, ui.accent, ui.accent, toolPressed.what === 'release' && now < toolPressed.until);
+    ctx.fillStyle = ui.onAccent;
+    fitFont(ctx, t('release'), r.w - 12, Math.min(16, r.h * 0.4), '700');
+    ctx.fillText(t('release'), r.x + r.w / 2, r.y + r.h / 2 + dy / 2);
+
+    // The two switches
+    drawSwitch(ctx, L.autoBox, t('autoStart'), state.autoStart, 'auto', now);
+    drawSwitch(ctx, L.counterToggleBox, t('counterSwitch'), state.showCounter, 'counterToggle', now);
+    ctx.restore();
+}
+
+function drawCounter(ctx, L, now) {
+    var t = api.t, ui = tokens.interface;
+    var c = L.counterBox, passes = state.watch.passes || 0;
+    var flash = now < passFlashUntil;
+    toolFrame(ctx, c, flash ? ui.background : ui.surface, flash ? ui.accent : ui.border, false);
+    var pad = 6, inner = c.w - pad * 2;
+    var osc = fill(t('passesOsc'), { n: halves(passes) });
+    if (c.inline) {
+        // One line on the front of the bench: "Passes the middle: 9  = 4½ oscillations"
+        var line = fill(t('passesLine'), { n: passes }) + '   ' + osc;
+        ctx.fillStyle = flash ? ui.accent : ui.text;
+        fitFont(ctx, line, inner, Math.min(15, c.h * 0.55), '600');
+        ctx.fillText(line, c.x + c.w / 2, c.y + c.h / 2);
+    } else {
+        ctx.fillStyle = ui.textMuted;
+        fitFont(ctx, t('passesLabel'), inner, 12, '600');
+        ctx.fillText(t('passesLabel'), c.x + c.w / 2, c.y + c.h * 0.2);
+        ctx.fillStyle = flash ? ui.accent : ui.text;
+        ctx.font = '700 ' + Math.round(c.h * 0.36) + 'px ' + ui.fontMono;
+        ctx.fillText(String(passes), c.x + c.w / 2, c.y + c.h * 0.5);
+        ctx.fillStyle = ui.textMuted;
+        fitFont(ctx, osc, inner, 12, '400');
+        ctx.fillText(osc, c.x + c.w / 2, c.y + c.h * 0.8);
+    }
+}
+
+// A switch on the bench: a label and a track (on: the knob at the right, coloured)
+function drawSwitch(ctx, a, label, on, what, now) {
+    var ui = tokens.interface;
+    var dy = toolFrame(ctx, a, ui.surface, on ? ui.accent : ui.border, toolPressed.what === what && now < toolPressed.until);
+    var sh = Math.min(18, a.h * 0.42), sw = sh * 1.8;
+    var size = fitFont(ctx, label, a.w - sw - 22, 14, '600');
+    var twoLines = size < 11;           // too narrow side by side: the switch goes under the words
+    var sx, sy, tx, ty;
+    if (twoLines) {
+        size = fitFont(ctx, label, a.w - 10, 12, '600');
+        sh = Math.min(sh, a.h * 0.32); sw = sh * 1.8;
+        tx = a.x + a.w / 2; ty = a.y + a.h * 0.3 + dy / 2;
+        sx = a.x + (a.w - sw) / 2; sy = a.y + a.h * 0.68 - sh / 2 + dy / 2;
+    } else {
+        var tw = ctx.measureText(label).width, total = tw + 8 + sw;
+        tx = a.x + (a.w - total) / 2 + tw / 2; ty = a.y + a.h / 2 + dy / 2;
+        sx = a.x + (a.w - total) / 2 + tw + 8; sy = a.y + (a.h - sh) / 2 + dy / 2;
+    }
+    ctx.fillStyle = ui.text;
+    ctx.fillText(label, tx, ty);
+    ctx.fillStyle = on ? ui.accent : ui.border;
+    ctx.beginPath();
+    window.SKUU_LAB.shapes.roundedRect(ctx, sx, sy, sw, sh, sh / 2);
+    ctx.fill();
+    ctx.fillStyle = ui.surface;
+    ctx.beginPath();
+    ctx.arc(on ? sx + sw - sh / 2 : sx + sh / 2, sy + sh / 2, sh / 2 - 2.5, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+// The latest message, on the front of the bench for a few seconds, so it is seen where the
+// learner is working (the panel may be scrolled away). The panel keeps it for screen readers.
+function drawMessage(ctx, L, now) {
+    if (!state.message || now - messageAt > MESSAGE_TIME || !api) return;
+    var text = messageText(api.t);
+    if (!text) return;
+    var size = Math.max(12, Math.min(16, L.w * 0.022));
+    ctx.save();
+    ctx.font = '600 ' + size + 'px ' + tokens.interface.fontStack;
+    var maxW = L.w - 40, lines = [], line = '';
+    text.split(' ').forEach(function (word) {
+        var test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = word; } else line = test;
+    });
+    lines.push(line);
+    var lh = size * 1.35, pad = size * 0.6;
+    var w = Math.min(maxW, Math.max.apply(null, lines.map(function (l) { return ctx.measureText(l).width; }))) + pad * 2;
+    var h = lines.length * lh + pad * 1.4;
+    var x = (L.w - w) / 2, y = Math.min(L.benchY + L.benchTop + 2, L.h - h - 2);
+    ctx.globalAlpha = Math.min(1, (MESSAGE_TIME - (now - messageAt)) / 400);   // fades out at the end
+    ctx.fillStyle = tokens.interface.surface;
+    ctx.strokeStyle = tokens.apparatus.glassOutline;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    window.SKUU_LAB.shapes.roundedRect(ctx, x, y, w, h, Math.min(8, h / 2));
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = tokens.interface.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    lines.forEach(function (l, i) { ctx.fillText(l, L.w / 2, y + pad * 0.7 + lh * (i + 0.5)); });
+    ctx.restore();
+}
+
+// ----- part: pointer.js -----
+// POINTER: the hands, with the mouse, a finger or a pen.
+//   - The bob or the thread: drag sideways to pull the bob aside; let go and it swings.
+//     The thread can be caught anywhere along its lower part, so a finger need not find the
+//     small bob, and a swinging bob is caught as the press lands.
+//   - The bob, at rest: drag it straight up or down to pull the thread through the cork
+//     (a new length). Only a clearly vertical drag that starts on the bob does this: anything
+//     else pulls the bob aside, so letting it go never changes the length by mistake.
+//   - Release: lets the bob go from a small angle. Auto-start: a toggle; when on, letting the
+//     bob go (by hand or with Release) starts the stopwatch.
+//   - The stopwatch: press it to start or stop it. A press while it shows a time starts a
+//     new timing from zero (one press, not reset then start).
+// The panel's buttons do the same for the keyboard.
+// Part of the Simple pendulum sim (see parts/state.js).
+
+var press = null;        // a press that has not decided what it is yet: { what, x, y }
+var HANDLE_PAD = 24;     // extra pixels round the bob, so a finger can catch it
+var THREAD_PAD = 22;     // how far from the thread a press still catches it
+var TAP_MOVE = 8;        // a press that moves less than this is a tap
+
+function pointerPoint(e) {
+    var r = api.canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
+}
+
+function inside(p, b, pad) {
+    pad = pad || 0;
+    return p.x >= b.x - pad && p.x <= b.x + b.w + pad && p.y >= b.y - pad && p.y <= b.y + b.h + pad;
+}
+
+// Distance from a point to the thread's lower part (from 40% of its length to the bob)
+function threadDistance(L, p, bob) {
+    var ax = L.pivot.x + (bob.x - L.pivot.x) * 0.4, ay = L.pivot.y + (bob.y - L.pivot.y) * 0.4;
+    var dx = bob.x - ax, dy = bob.y - ay, len2 = dx * dx + dy * dy;
+    var k = len2 ? model.clamp(((p.x - ax) * dx + (p.y - ay) * dy) / len2, 0, 1) : 0;
+    return Math.hypot(p.x - (ax + dx * k), p.y - (ay + dy * k));
+}
+
+function hitTest(p, L) {
+    var bob = bobAt(L, state.length, bobAngle());
+    var reach = Math.max(bob.r + HANDLE_PAD, 30);
+    if (Math.hypot(p.x - bob.x, p.y - bob.y) <= reach) return 'bob';
+    if (inside(p, L.watch.box, 10)) return 'watch';
+    if (inside(p, L.releaseBox, 4)) return 'release';
+    if (inside(p, L.autoBox, 4)) return 'auto';
+    if (inside(p, L.counterToggleBox, 4)) return 'counterToggle';
+    if (state.showCounter && inside(p, L.counterBox, 0)) return 'counter';
+    if (threadDistance(L, p, bob) <= THREAD_PAD) return 'thread';
+    return null;
+}
+
+// Where the pointer puts the bob, as a length (dragging up or down) or an angle (sideways)
+function lengthFrom(L, p) { return (p.y - L.pivot.y) / L.pxPerCm; }
+function angleFrom(L, p) { return Math.atan2(p.x - L.pivot.x, Math.max(1, p.y - L.pivot.y)); }
+
+function bindPointer(canvas) {
+    canvas.style.touchAction = 'none';   // a finger on the canvas works the bench, not the page
+
+    canvas.addEventListener('pointerdown', function (e) {
+        var p = pointerPoint(e);
+        var L = sceneLayout(p.w, p.h);
+        var hit = hitTest(p, L);
+        if (!hit) return;
+        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+        e.preventDefault();
+        if (hit === 'watch') { pressWatch(); return; }
+        if (hit === 'release') { releaseBob(); return; }
+        if (hit === 'auto') { toggleAutoStart(); return; }
+        if (hit === 'counterToggle') { toggleCounter(); return; }
+        if (hit === 'counter') return;   // the counter is only to read
+        // A swinging bob is caught where it is
+        var caught = swinging();
+        if (caught) stopBob();
+        press = { x: p.x, y: p.y, caught: caught, onBob: hit === 'bob' };
+        canvas.style.cursor = 'grabbing';
+        api.redraw();
+    });
+
+    canvas.addEventListener('pointermove', function (e) {
+        var p = pointerPoint(e);
+        var L = sceneLayout(p.w, p.h);
+        if (press && !state.held) {
+            var dx = p.x - press.x, dy = p.y - press.y;
+            if (Math.abs(dx) + Math.abs(dy) > TAP_MOVE) {
+                // Only a clearly vertical drag that starts on the bob changes the length
+                var vertical = press.onBob && Math.abs(dy) > 2.5 * Math.abs(dx);
+                state.held = vertical ? { length: true } : { angle: 0 };
+            }
+        }
+        if (state.held) {
+            if (state.held.length) setLength(lengthFrom(L, p));
+            else state.held.angle = model.clamp(angleFrom(L, p), -LIM.maxAngle, LIM.maxAngle);
+            api.redraw();
+            return;
+        }
+        if (!press) canvas.style.cursor = hitTest(p, L) ? 'grab' : '';
+    });
+
+    function end() {
+        if (state.held && state.held.angle !== undefined) letGo(state.held.angle);
+        state.held = null;
+        press = null;
+        api.canvas.style.cursor = '';
+        refresh();
+        api.redraw();
+    }
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+}
+
+// ----- part: graph.js -----
+// GRAPH: T² against l, in the panel, under the table. The sim plots the learner's points as
+// they are recorded; the learner draws the line of best fit by dragging its two ends (or with
+// the buttons in the keyboard controls). Once g is found, the gradient triangle is drawn on
+// the line, and, if the line was not a fair one, the best-fit line too (dashed).
+// Part of the Simple pendulum sim (see parts/state.js).
+
+var GRAPH = { xMax: 90, yMax: 4, xStep: 10, yStep: 0.5 };   // cm and s²
+var graphHeld = null;            // the end of the line being dragged: 'a' or 'b'
+var HANDLE_R = 8;                // px, drawn
+var HANDLE_HIT = 24;             // px, caught
+
+function startLine() {
+    var pts = model.points(state.rows);
+    var y = pts.length ? pts.reduce(function (s, p) { return s + p.y; }, 0) / pts.length : 2;
+    return { a: { x: 5, y: y }, b: { x: 85, y: y } };
+}
+
+// The plot area in the graph canvas, and the mapping between data and pixels
+function graphFrame(w, h) {
+    var f = { left: 38, right: w - 10, top: 10, bottom: h - 32 };
+    f.px = function (x) { return f.left + x / GRAPH.xMax * (f.right - f.left); };
+    f.py = function (y) { return f.bottom - y / GRAPH.yMax * (f.bottom - f.top); };
+    f.dx = function (px) { return (px - f.left) / (f.right - f.left) * GRAPH.xMax; };
+    f.dy = function (py) { return (f.bottom - py) / (f.bottom - f.top) * GRAPH.yMax; };
+    return f;
+}
+
+function buildGraph(container) {
+    ui.graphBox = el('div', 'group');
+    ui.graphTitle = el('h3', 'group-title');
+    ui.graphBox.appendChild(ui.graphTitle);
+    ui.graphHint = el('p', 'hint');
+    ui.graphBox.appendChild(ui.graphHint);
+    ui.graph = el('canvas');
+    ui.graph.style.width = '100%';
+    ui.graph.style.display = 'block';
+    ui.graph.style.touchAction = 'none';
+    ui.graph.setAttribute('role', 'img');
+    ui.graphBox.appendChild(ui.graph);
+    container.appendChild(ui.graphBox);
+    bindGraphPointer(ui.graph);
+    if (window.ResizeObserver) new ResizeObserver(function () { drawGraph(); }).observe(ui.graph);
+}
+
+function graphPoint(e) {
+    var r = ui.graph.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
+}
+
+function bindGraphPointer(canvas) {
+    canvas.addEventListener('pointerdown', function (e) {
+        if (state.phase === 'readings' || !state.line) return;
+        var p = graphPoint(e), f = graphFrame(p.w, p.h);
+        var near = ['a', 'b'].map(function (k) {
+            var q = state.line[k];
+            return { k: k, d: Math.hypot(p.x - f.px(q.x), p.y - f.py(q.y)) };
+        }).sort(function (u, v) { return u.d - v.d; })[0];
+        if (near.d > HANDLE_HIT) return;
+        graphHeld = near.k;
+        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+        e.preventDefault();
+    });
+    canvas.addEventListener('pointermove', function (e) {
+        var p = graphPoint(e), f = graphFrame(p.w, p.h);
+        if (!graphHeld) {
+            canvas.style.cursor = state.line && state.phase !== 'readings' && ['a', 'b'].some(function (k) {
+                return Math.hypot(p.x - f.px(state.line[k].x), p.y - f.py(state.line[k].y)) <= HANDLE_HIT;
+            }) ? 'grab' : '';
+            return;
+        }
+        moveEnd(graphHeld, f.dx(p.x), f.dy(p.y));
+    });
+    function end() { if (graphHeld) { graphHeld = null; refresh(); } }
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+}
+
+// Move one end of the line (data units), keeping it on the graph
+function moveEnd(k, x, y) {
+    state.line[k] = { x: model.clamp(x, 0, GRAPH.xMax), y: model.clamp(y, 0, GRAPH.yMax) };
+    if (state.phase === 'done') { state.phase = 'graph'; state.result = null; refresh(); }
+    drawGraph();
+}
+
+// The keyboard's way: one end up or down by a small step
+function nudgeEnd(k, dy) {
+    moveEnd(k, state.line[k].x, state.line[k].y + dy);
+    refresh();
+}
+
+function drawGraph() {
+    if (!ui.graph || ui.graphBox.hidden) return;
+    var c = ui.graph, r = c.getBoundingClientRect();
+    if (!r.width) return;
+    var w = r.width, h = Math.round(Math.min(260, Math.max(190, w * 0.72)));
+    c.style.height = h + 'px';
+    var dpr = window.devicePixelRatio || 1;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    var ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var ti = tokens.interface, f = graphFrame(w, h), x, y;
+
+    // Grid and axes
+    ctx.save();
+    ctx.fillStyle = ti.surface;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = ti.border;
+    ctx.lineWidth = 1;
+    for (x = 0; x <= GRAPH.xMax + 1e-9; x += GRAPH.xStep) { ctx.beginPath(); ctx.moveTo(Math.round(f.px(x)) + 0.5, f.top); ctx.lineTo(Math.round(f.px(x)) + 0.5, f.bottom); ctx.stroke(); }
+    for (y = 0; y <= GRAPH.yMax + 1e-9; y += GRAPH.yStep) { ctx.beginPath(); ctx.moveTo(f.left, Math.round(f.py(y)) + 0.5); ctx.lineTo(f.right, Math.round(f.py(y)) + 0.5); ctx.stroke(); }
+    ctx.strokeStyle = ti.text;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(f.left, f.top);
+    ctx.lineTo(f.left, f.bottom);
+    ctx.lineTo(f.right, f.bottom);
+    ctx.stroke();
+    ctx.fillStyle = ti.textMuted;
+    ctx.font = '11px ' + ti.fontStack;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (x = 0; x <= GRAPH.xMax; x += 20) ctx.fillText(String(x), f.px(x), f.bottom + 3);
+    ctx.fillText(api.t('axisL'), (f.left + f.right) / 2, f.bottom + 16);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (y = 0; y <= GRAPH.yMax; y += 1) ctx.fillText(fmt(y, 1), f.left - 4, f.py(y));
+    ctx.save();
+    ctx.translate(10, (f.top + f.bottom) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = 'center';
+    ctx.fillText(api.t('axisT2'), 0, 0);
+    ctx.restore();
+
+    // The points, as small crosses
+    ctx.strokeStyle = ti.text;
+    ctx.lineWidth = 1.5;
+    model.points(state.rows).forEach(function (p) {
+        var px = f.px(Math.min(p.x, GRAPH.xMax)), py = f.py(Math.min(p.y, GRAPH.yMax)), s = 4;
+        ctx.beginPath();
+        ctx.moveTo(px - s, py - s); ctx.lineTo(px + s, py + s);
+        ctx.moveTo(px - s, py + s); ctx.lineTo(px + s, py - s);
+        ctx.stroke();
+    });
+
+    // The best-fit line, once g is found from a line that was not a fair one
+    var res = state.result;
+    ctx.beginPath();
+    ctx.rect(f.left, f.top, f.right - f.left, f.bottom - f.top);
+    ctx.clip();
+    if (res && !res.fair && res.fit) {
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = ti.good;
+        ctx.beginPath();
+        ctx.moveTo(f.px(0), f.py(res.fit.c));
+        ctx.lineTo(f.px(GRAPH.xMax), f.py(res.fit.c + res.fit.m * GRAPH.xMax));
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    // The learner's line, across the whole graph, with its two ends to drag
+    if (state.line && state.phase !== 'readings') {
+        var a = state.line.a, b = state.line.b;
+        var line = model.lineThrough(a, b);
+        ctx.strokeStyle = ti.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (line) { ctx.moveTo(f.px(0), f.py(line.c)); ctx.lineTo(f.px(GRAPH.xMax), f.py(line.c + line.m * GRAPH.xMax)); }
+        else { ctx.moveTo(f.px(a.x), f.top); ctx.lineTo(f.px(a.x), f.bottom); }
+        ctx.stroke();
+        if (res) {
+            // The gradient triangle, between the two ends
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = ti.textMuted;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(f.px(a.x), f.py(a.y));
+            ctx.lineTo(f.px(b.x), f.py(a.y));
+            ctx.lineTo(f.px(b.x), f.py(b.y));
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+        ['a', 'b'].forEach(function (k) {
+            var q = state.line[k];
+            ctx.fillStyle = graphHeld === k ? ti.accent : ti.surface;
+            ctx.strokeStyle = ti.accent;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(f.px(q.x), f.py(q.y), HANDLE_R, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        });
+    }
+    ctx.restore();
+}
+
+// ----- part: panel.js -----
+// PANEL: the step card, the controls, the messages and the screen-reader text.
+// Part of the Simple pendulum sim (see parts/state.js). The table and the review are in
+// parts/results.js, the graph in parts/graph.js.
+//
+// The card gives the PROCEDURE (as a GCE paper words it), never how to do it well: where to
+// measure l to, how many oscillations to time, how far to pull the bob aside, are the
+// learner's to get right. Its buttons are only declarations: next length, plot the graph,
+// find g. Every step done by hand on the bench also has a button, in the closed
+// "Keyboard controls" group, so the sim works with the keyboard alone.
+
+function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+function button(container, onClick) {
+    var b = el('button', 'btn');
+    b.setAttribute('type', 'button');
+    b.addEventListener('click', onClick);
+    container.appendChild(b);
+    return b;
+}
+
+function btnRow(container) {
+    var row = el('div', 'btn-row');
+    row.setAttribute('role', 'group');
+    container.appendChild(row);
+    return row;
+}
+
+// Words and a tooltip (also the accessible name) on a button
+function setLabel(b, text, tip) {
+    b.textContent = text;
+    b.title = tip || text;
+}
+
+function buildControls(container) {
+    // First what the learner works with: the length, the swing and the stopwatch, then the
+    // table. The task and the explanations are kept, in the closed Instructions box (the shell's),
+    // because an experiment page around the sim gives its own.
+    buildStepCard(api.step);
+    buildBenchControls(container);
+
+    // A polite live region for the messages
+    ui.message = el('p', 'message');
+    ui.message.setAttribute('role', 'status');
+    ui.message.setAttribute('aria-live', 'polite');
+    container.appendChild(ui.message);
+
+    buildResults(container);
+    buildGraph(container);
+    buildReview(container);
+    ui.lockedNote = el('p', 'hint');
+    container.appendChild(ui.lockedNote);
+    buildKeyboardControls(container);
+
+    var help = api.instructions || container;
+    ui.task = el('p', 'hint');
+    help.appendChild(ui.task);
+    ui.hint = el('p', 'hint');
+    help.appendChild(ui.hint);
+    ui.reactionNote = el('p', 'hint');
+    help.appendChild(ui.reactionNote);
+
+    // A second live region, hidden from the eye, for what changed on the bench
+    ui.announce = el('p', 'sr-only');
+    ui.announce.setAttribute('role', 'status');
+    ui.announce.setAttribute('aria-live', 'polite');
+    container.appendChild(ui.announce);
+}
+
+// ---------- The step card ----------
+
+var shownStep = null;
+
+function buildStepCard(card) {
+    ui.card = card;
+    card.classList.add('right');   // the top-right corner is free on this bench
+    ui.cardKicker = el('p', 'step-kicker');
+    ui.cardTitle = el('p', 'step-title');
+    ui.cardTitle.setAttribute('aria-live', 'polite');
+    ui.cardHow = el('p', 'step-how');
+    card.appendChild(ui.cardKicker);
+    card.appendChild(ui.cardTitle);
+    card.appendChild(ui.cardHow);
+    function section() { var d = el('div', 'btn-row'); d.setAttribute('role', 'group'); card.appendChild(d); return d; }
+    ui.secNext = section();
+    ui.nextBtn = button(ui.secNext, nextLength);
+    ui.plotBtn = button(ui.secNext, toGraph);
+    ui.secGraph = section();
+    ui.findBtn = button(ui.secGraph, findG);
+    ui.moreBtn = button(ui.secGraph, moreReadings);
+}
+
+// The length and the stopwatch, always in view: the same as doing it on the bench (drag the
+// bob up or down, press Release, press the stopwatch, the two switches). The group's title
+// shows the length now, so the learner sees what the buttons change.
+function buildBenchControls(container) {
+    var box = el('div', 'group bench-controls');
+    ui.lengthTitle = el('h3', 'group-title');
+    box.appendChild(ui.lengthTitle);
+    var row = btnRow(box);
+    row.classList.add('even');
+    ui.lengthBtns = [-1, -0.1, 0.1, 1].map(function (d) {
+        var b = button(row, function () { setLength(state.length + d); });
+        b.setAttribute('data-step', d);
+        return b;
+    });
+    row = btnRow(box);
+    row.classList.add('even');
+    ui.releaseBtn = button(row, releaseBob);
+    ui.stopBtn = button(row, stopBob);
+    container.appendChild(box);
+
+    box = el('div', 'group bench-controls');
+    ui.watchTitle = el('h3', 'group-title');
+    box.appendChild(ui.watchTitle);
+    row = btnRow(box);
+    ui.watchBtn = button(row, pressWatch);
+    row = btnRow(box);
+    row.classList.add('even');
+    ui.autoBtn = button(row, toggleAutoStart);
+    ui.counterBtn = button(row, toggleCounter);
+    container.appendChild(box);
+}
+
+// The other bench actions as buttons, for keyboard and screen-reader users: letting go from a
+// chosen angle and moving the line's ends. Closed by default, so they are done by hand.
+function buildKeyboardControls(container) {
+    var box = el('details', 'group keys');
+    ui.keysSummary = el('summary', 'group-title');
+    box.appendChild(ui.keysSummary);
+    ui.swingTitle = el('p', 'hint');
+    box.appendChild(ui.swingTitle);
+    var row = btnRow(box);
+    ui.swingBtns = [5, 10, 20, 30].map(function (deg) {
+        var b = button(row, function () { if (swinging()) stopBob(); letGo(deg * Math.PI / 180); });
+        b.setAttribute('data-deg', deg);
+        return b;
+    });
+    ui.lineTitle = el('p', 'hint');
+    box.appendChild(ui.lineTitle);
+    row = btnRow(box);
+    ui.lineBtns = [['a', 0.05], ['a', -0.05], ['b', 0.05], ['b', -0.05]].map(function (spec) {
+        var b = button(row, function () { nudgeEnd(spec[0], spec[1]); });
+        b.setAttribute('data-end', spec[0] + (spec[1] > 0 ? 'Up' : 'Down'));
+        return b;
+    });
+    container.appendChild(box);
+}
+
+// The next step of the procedure
+function nextStep() {
+    if (state.phase === 'done') return { step: 'done' };
+    if (state.phase === 'graph') return { step: 'graph' };
+    var r = openRow();
+    if (!r) return { step: enoughRows() ? 'plot' : 'full' };
+    var k = rowIndex(r) + 1;
+    if (r.l === null && !r.adjusted && !r.times.length) {
+        var target = model.nextTarget(usedLengths());
+        return { step: target ? 'length' : 'lengthAny', row: k, target: target };
+    }
+    if (r.l === null) return { step: 'measure', row: k };
+    if (state.watch.running) return { step: 'timing', row: k };
+    if (!r.times.length) return { step: swinging() ? 'time' : 'swing', row: k };
+    if (r.n === null) return { step: 'count', row: k };
+    return { step: 'next', row: k, plot: enoughRows() };
+}
+
+function showStepCard(t) {
+    var ns = nextStep(), step = ns.step;
+    var values = { k: ns.row || '', target: ns.target || '', need: settings.readings,
+        g: state.result ? fmt(state.result.g, 2) : '' };
+    ui.card.hidden = false;
+    ui.cardKicker.textContent = ns.row ? fill(t('kickerRow'), values) : t(state.phase === 'readings' ? 'kicker' : 'kickerGraph');
+    var titleKey = 'next_' + step, howKey = 'how_' + step;
+    if (step === 'next' && ns.plot) { titleKey = 'next_nextPlot'; howKey = 'how_nextPlot'; }
+    ui.cardTitle.textContent = fill(t(titleKey), values);
+    ui.cardHow.textContent = howKey in STRINGS.en ? fill(t(howKey), values) : '';
+    ui.cardHow.hidden = !ui.cardHow.textContent;
+
+    ui.secNext.hidden = step !== 'next' && step !== 'plot';
+    ui.nextBtn.hidden = step !== 'next' || state.rows.length >= LIM.maxReadings;
+    ui.plotBtn.hidden = !(step === 'plot' || (step === 'next' && ns.plot));
+    ui.secGraph.hidden = step !== 'graph' && step !== 'done';
+    ui.findBtn.hidden = step !== 'graph';
+    ui.moreBtn.hidden = state.rows.length >= LIM.maxReadings;
+    setLabel(ui.nextBtn, t('nextLength'), t('nextLengthTip'));
+    setLabel(ui.plotBtn, t('plot'), t('plotTip'));
+    setLabel(ui.findBtn, t('findG'), t('findGTip'));
+    setLabel(ui.moreBtn, t('more'), t('moreTip'));
+
+    var stepId = step + (ns.row || '');
+    if (stepId !== shownStep) {
+        // A new step: the card pops in. If the learner was using the card with the keyboard,
+        // the focus moves to the new step's first control instead of being lost.
+        var hadFocus = ui.card.contains(document.activeElement);
+        shownStep = stepId;
+        ui.card.classList.remove('pop');
+        void ui.card.offsetWidth;   // restart the animation
+        ui.card.classList.add('pop');
+        if (hadFocus) {
+            var first = ui.card.querySelector('.btn-row:not([hidden]) button:not([hidden]):not([disabled])');
+            if (first) first.focus();
+        }
+    }
+}
+
+// The scene in words, for screen readers: what a sighted learner can see on the bench
+function describeScene(t) {
+    var parts = [fill(t('sceneLength'), { l: fmt(state.length, 1) })];
+    if (swinging()) parts.push(fill(t('sceneSwing'), { deg: Math.round(Math.abs(state.swing.theta0) * 180 / Math.PI) }));
+    else parts.push(t('sceneRest'));
+    var wt = watchTime();
+    parts.push(state.watch.running ? t('sceneWatchRunning') : fill(t('sceneWatch'), { s: fmt(wt, 2) }));
+    if (state.showCounter && state.watch.passes) parts.push(fill(t('scenePasses'), { n: state.watch.passes }));
+    if (state.autoStart) parts.push(t('sceneAuto'));
+    return parts.join(' ');
+}
+var lastAnnounced = '';
+
+// Rewrite every label, tooltip and state from the current language and state
+function refresh() {
+    if (!api || !ui.message) return;
+    var t = api.t;
+    ui.task.textContent = fill(t('task'), { need: settings.readings });
+    showStepCard(t);
+
+    // The keyboard controls
+    ui.keysSummary.textContent = t('keysTitle');
+    ui.lengthTitle.textContent = fill(t('lengthTitle'), { l: fmt(state.length, 1) });
+    ui.watchTitle.textContent = t('watchTitle');
+    ui.lengthBtns.forEach(function (b) {
+        var d = Number(b.getAttribute('data-step'));
+        // "+1" on the button (the group says cm), "+1 cm" for screen readers
+        var amount = (d > 0 ? '+' : '−') + fmt(Math.abs(d), Math.abs(d) < 1 ? 1 : 0);
+        setLabel(b, amount, t(d > 0 ? 'longerTip' : 'shorterTip'));
+        b.setAttribute('aria-label', amount + ' cm');
+        b.disabled = !atRest();
+    });
+    ui.swingTitle.textContent = t('swingTitle');
+    ui.swingBtns.forEach(function (b) {
+        var deg = b.getAttribute('data-deg');
+        setLabel(b, deg + '°', fill(t('letGoTip'), { deg: deg }));
+    });
+    setLabel(ui.stopBtn, t('stopBob'), t('stopBobTip'));
+    ui.stopBtn.disabled = !swinging();
+    var w = state.watch;
+    setLabel(ui.watchBtn, t(w.running ? 'watchStop' : 'watchStart'), t('watchTip'));
+    setLabel(ui.releaseBtn, t('release') + ' (' + RELEASE_DEG + '°)', fill(t('releaseTip'), { deg: RELEASE_DEG }));
+    setLabel(ui.autoBtn, t(state.autoStart ? 'autoOnLabel' : 'autoOffLabel'), t('autoTip'));
+    ui.autoBtn.setAttribute('aria-pressed', state.autoStart ? 'true' : 'false');
+    setLabel(ui.counterBtn, t(state.showCounter ? 'counterOnLabel' : 'counterOffLabel'), t('counterTip'));
+    ui.counterBtn.setAttribute('aria-pressed', state.showCounter ? 'true' : 'false');
+    ui.lineTitle.textContent = t('lineTitle');
+    ui.lineTitle.hidden = state.phase === 'readings';
+    ui.lineBtns.forEach(function (b) {
+        var key = b.getAttribute('data-end');
+        setLabel(b, t('line_' + key), t('lineTip'));
+        b.hidden = state.phase === 'readings';
+    });
+
+    ui.hint.textContent = t('dragHint');
+    ui.reactionNote.textContent = t('reactionNote');
+    ui.lockedNote.hidden = !settings.locked;
+    ui.lockedNote.textContent = t('lockedNote');
+    ui.message.textContent = messageText(t);
+
+    // Tell screen readers what changed on the bench
+    var text = describeScene(t);
+    if (text !== lastAnnounced) { lastAnnounced = text; ui.announce.textContent = text; }
+    if (api.canvas) api.canvas.setAttribute('aria-description', text);
+
+    showResults(t);
+}
+
+// ----- part: results.js -----
+// RESULTS: the results table the learner types into, and, once g is found, the review of what
+// went wrong and why.
+// Part of the Simple pendulum sim (see parts/state.js).
+//
+// The learner READS the metre rule and TYPES l, and COUNTS the oscillations and types n: the
+// sim never fills these in. The stopwatch's times are written in for them (reading a digital
+// display is not the skill), and T and T² are worked out from what they typed. The check
+// compares what they typed with what really happened at the bench, only once g is found.
+// Repeating a length is offered in the review, never required.
+
+function textInput(onInput, label) {
+    var input = el('input', 'field');
+    input.setAttribute('type', 'text');
+    input.setAttribute('inputmode', 'decimal');
+    input.setAttribute('autocomplete', 'off');
+    input.addEventListener('input', function () { onInput(input.value); });
+    return input;
+}
+
+function buildResults(container) {
+    var box = el('div', 'group');
+    ui.tableTitle = el('h3', 'group-title');
+    box.appendChild(ui.tableTitle);
+    var table = el('table', 'results');
+    var head = el('tr');
+    ui.colHeads = ['colL', 'colN', 'colT', 'colPeriod', 'colT2'].map(function () {
+        var th = el('th');
+        th.setAttribute('scope', 'col');
+        th.style.whiteSpace = 'nowrap';
+        head.appendChild(th);
+        return th;
+    });
+    var thead = el('thead');
+    thead.appendChild(head);
+    table.appendChild(thead);
+    ui.tbody = el('tbody');
+    table.appendChild(ui.tbody);
+    var wrap = el('div', 'table-wrap');
+    wrap.appendChild(table);
+    box.appendChild(wrap);
+    ui.tableNote = el('p', 'hint');
+    box.appendChild(ui.tableNote);
+    container.appendChild(box);
+    ui.rowEls = [];
+}
+
+// One table row's cells, built once per row and kept, so typing never loses the focus
+function rowEls(i) {
+    if (ui.rowEls[i]) return ui.rowEls[i];
+    var tr = el('tr');
+    var tdL = el('td'), tdN = el('td'), tdT = el('td'), tdP = el('td'), tdP2 = el('td');
+    var inL = textInput(function (v) {
+        var r = state.rows[i];
+        r.lText = v; r.l = model.parseNumber(v);
+        tableChanged(); refresh();
+    });
+    var inN = textInput(function (v) {
+        var r = state.rows[i];
+        r.nText = v; r.n = model.parseCount(v);
+        tableChanged(); refresh();
+    });
+    inN.setAttribute('inputmode', 'numeric');
+    // Narrower than a usual field, so the five columns fit the panel
+    inL.style.minWidth = '3.6em';
+    inN.style.minWidth = '2.6em';
+    tdL.appendChild(inL);
+    tdN.appendChild(inN);
+    [tdL, tdN, tdT, tdP, tdP2].forEach(function (td) { tr.appendChild(td); });
+    ui.rowEls[i] = { tr: tr, inL: inL, inN: inN, t: tdT, p: tdP, p2: tdP2 };
+    return ui.rowEls[i];
+}
+
+function showTable(t) {
+    ui.tableTitle.textContent = t('tableTitle');
+    ['colL', 'colN', 'colT', 'colPeriod', 'colT2'].forEach(function (k, i) { ui.colHeads[i].textContent = t(k); });
+    // Keep exactly one table row per state row
+    while (ui.tbody.children.length > state.rows.length) ui.tbody.removeChild(ui.tbody.lastChild);
+    ui.rowEls.length = Math.min(ui.rowEls.length, state.rows.length);
+    var res = state.result;
+    state.rows.forEach(function (r, i) {
+        var e = rowEls(i);
+        if (e.tr.parentNode !== ui.tbody) ui.tbody.appendChild(e.tr);
+        // Never rewrite a field the learner is typing in
+        if (document.activeElement !== e.inL) e.inL.value = r.lText;
+        if (document.activeElement !== e.inN) e.inN.value = r.nText;
+        e.inL.setAttribute('aria-label', fill(t('lFieldTip'), { k: i + 1 }));
+        e.inL.title = fill(t('lFieldTip'), { k: i + 1 });
+        e.inN.setAttribute('aria-label', fill(t('nFieldTip'), { k: i + 1 }));
+        e.inN.title = fill(t('nFieldTip'), { k: i + 1 });
+        e.inL.className = 'field' + (r.lText && r.l === null ? ' bad' : '');
+        e.inN.className = 'field' + (r.nText && r.n === null ? ' bad' : '');
+        e.t.textContent = r.times.length ? r.times.map(function (x) { return fmt(x, 2); }).join(' / ') : '–';
+        var T = model.rowPeriod(r);
+        e.p.textContent = T === null ? '–' : fmt(T, 3);
+        e.p2.textContent = T === null ? '–' : fmt(T * T, 3);
+        // After the check: right and wrong in words too (the tooltip), never by colour alone
+        var bad = res ? model.rowMistakes(r).length > 0 : false;
+        e.tr.className = res ? (bad ? 'row-bad' : 'row-ok') : (r === openRow() ? 'row-current' : '');
+        e.tr.title = res ? t(bad ? 'rowBad' : 'rowOk') : '';
+    });
+    ui.tableNote.textContent = fill(t('tableNote'), { need: settings.readings });
+}
+
+// ---------- The review ----------
+
+function buildReview(container) {
+    ui.result = el('div', 'calc');
+    ui.resultLines = [el('p'), el('p'), el('p')];
+    ui.resultLines.forEach(function (p) { ui.result.appendChild(p); });
+    container.appendChild(ui.result);
+    ui.review = el('div', 'group');
+    ui.reviewTitle = el('h3', 'group-title');
+    ui.review.appendChild(ui.reviewTitle);
+    ui.reviewList = el('div');
+    ui.review.appendChild(ui.reviewList);
+    ui.repeatNote = el('p', 'hint');
+    ui.review.appendChild(ui.repeatNote);
+    container.appendChild(ui.review);
+}
+
+// The notes about the graph as a whole: the line, and where it crosses the T² axis
+function graphNotes(t) {
+    var res = state.result, notes = [];
+    var fitG = res.fit ? model.gFromGradient(res.fit.m) : null;
+    if (!res.fair) notes.push(fill(t('lineBad'), { g: fitG ? fmt(fitG, 2) : '–' }));
+    // A bob's radius (1 cm) moves the line by about 0.04 s²; more than 0.025 s² is a pattern
+    if (res.fit && res.fit.c > 0.025) notes.push(t('interceptAbove'));
+    else if (res.fit && res.fit.c < -0.025) notes.push(t('interceptBelow'));
+    return notes;
+}
+
+function showResults(t) {
+    showTable(t);
+    ui.graphBox.hidden = model.points(state.rows).length === 0 && state.phase === 'readings';
+    ui.graphTitle.textContent = t('graphTitle');
+    ui.graphHint.textContent = t(state.phase === 'readings' ? 'graphHintPoints' : 'graphHintLine');
+    ui.graph.setAttribute('aria-label', graphWords(t));
+    drawGraph();
+
+    var res = state.result;
+    ui.result.hidden = !res;
+    ui.review.hidden = !res;
+    if (!res) return;
+    var off = Math.abs(res.g - LIM.g) / LIM.g * 100;
+    ui.resultLines[0].textContent = fill(t('gradientIs'), { m: sig(res.m, 3) });
+    ui.resultLines[1].textContent = fill(t('gIs'), { g: fmt(res.g, 2) });
+    ui.resultLines[2].textContent = fill(t('gCompare'), { true: fmt(LIM.g, 2), p: fmt(off, off < 10 ? 1 : 0) });
+
+    ui.reviewTitle.textContent = t('reviewTitle');
+    ui.reviewList.textContent = '';
+    var anyMistake = false;
+    graphNotes(t).forEach(function (line) { ui.reviewList.appendChild(el('p', 'hint', line)); anyMistake = true; });
+    state.rows.forEach(function (r, i) {
+        var ms = model.rowMistakes(r);
+        if (!ms.length) return;
+        anyMistake = true;
+        var item = el('div', 'review-item');
+        item.appendChild(el('p', 'step-title', fill(t('reviewRow'), { k: i + 1, l: r.l === null ? '–' : fmt(r.l, 1) })));
+        ms.forEach(function (m) {
+            var count = r.times.length ? fmt(model.oscillations(r.times[r.times.length - 1], r.periods[r.periods.length - 1]), 1) : '–';
+            item.appendChild(el('p', 'hint', fill(t('why_' + m), {
+                lTrue: fmt(r.lTrue, 1), n: r.n, real: count, deg: Math.round(r.angle * 180 / Math.PI),
+                pc: r.times.length ? fmt(0.4 / model.meanTime(r) * 100, 1) : '–'
+            })));
+        });
+        var again = button(item, function () { repeatRow(i); });
+        setLabel(again, t('repeat'), t('repeatTip'));
+        ui.reviewList.appendChild(item);
+    });
+    if (!anyMistake) ui.reviewList.appendChild(el('p', 'hint', t('allGood')));
+    ui.repeatNote.textContent = anyMistake ? t(off < 3 ? 'closeButMistakes' : 'repeatNote') : '';
+    ui.repeatNote.hidden = !anyMistake;
+}
+
+// The graph in words, for screen readers
+function graphWords(t) {
+    var pts = model.points(state.rows);
+    var words = fill(t('graphPoints'), { n: pts.length });
+    if (state.line && state.phase !== 'readings') {
+        var line = model.lineThrough(state.line.a, state.line.b);
+        if (line) words += ' ' + fill(t('graphLine'), { c: fmt(line.c, 2), m: sig(line.m, 3) });
+    }
+    return words;
+}
+
+// A number to n significant figures, in the language's style (0.0402, 0,0402)
+function sig(x, n) {
+    if (!x) return fmt(0, n - 1);
+    var decimals = Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x))));
+    return fmt(x, decimals);
+}
+
+// ----- sim.js -----
+/*
+ * SIMPLE PENDULUM SIM (GCE O Level Physics)
+ *
+ * A brass bob hangs on a thread from a split cork in a clamp, beside a metre rule. By hand, as
+ * at the bench: the learner sets the length (drags the bob up or down), measures l on the rule
+ * and types it, pulls the bob aside and lets it go, times some oscillations with the stopwatch,
+ * and types how many they counted. After at least five lengths, they draw the line of best fit
+ * on the graph of T² against l and find g from its gradient. The review explains what went
+ * wrong (the length not to the centre of the bob, too few oscillations, a miscount, a big
+ * swing, a poor line) after, never during. Repeating a length is offered, never forced.
+ *
+ * The physics lives in model.js. The equipment lives in lab-components.
+ * This file is the last part: it hands the shell what it calls. The rest of the sim is in
+ * parts/ (listed in sim.config.js), and the build joins them all into one function.
+ */
+
+// Start again from nothing: the thread at its starting length, an empty table
+function restart() {
+    state = freshState();
+    simTime = 0;
+    press = null;
+    graphHeld = null;
+    watchPressedUntil = 0;
+    toolPressed = { what: null, until: 0 };
+    passFlashUntil = 0;
+    if (api) {
+        api.canvas.style.cursor = '';
+        refresh();
+        api.redraw();
+    }
+}
+
+window.SKUU_SIM = {
+    strings: STRINGS,
+    init: function (shellApi) {
+        api = shellApi;
+        // Parameters from the app or the URL. The model checks every value.
+        var p = model.normaliseParams(api.params);
+        p.warnings.forEach(function (w) { console.warn('Pendulum parameters: ' + w); });
+        settings = { readings: p.readings, locked: p.locked };
+        buildControls(api.controls);
+        bindPointer(api.canvas);
+        restart();
+    },
+    onLang: function (newLang) {
+        lang = newLang;
+        refresh();
+    },
+    draw: draw,
+    reset: function () { restart(); },
+    // Read-only helpers for the automatic tests. The sim itself never uses them.
+    _debug: {
+        getState: function () { return copyOf(state); },
+        step: function () { return copyOf(nextStep()); },
+        layout: function (w, h) { var L = sceneLayout(w, h); return { pivot: L.pivot, pxPerCm: L.pxPerCm, bobR: L.bobDrawR, watch: L.watch.box, counter: L.counterBox, release: L.releaseBox, auto: L.autoBox, counterToggle: L.counterToggleBox, lens: lensBox(L), ruleBox: L.ruleBox, benchY: L.benchY }; },
+        bob: function (w, h) { return bobAt(sceneLayout(w, h), state.length, bobAngle()); },
+        graphFrame: function () { var r = ui.graph.getBoundingClientRect(); var f = graphFrame(r.width, r.height); return { left: f.left, right: f.right, top: f.top, bottom: f.bottom, x: r.left, y: r.top, xMax: GRAPH.xMax, yMax: GRAPH.yMax }; },
+        period: function () { return state.swing ? state.swing.T : null; },
+        // Run the lab clock on, without waiting for frames
+        run: function (seconds) { flowStep(seconds); refresh(); api.redraw(); },
+        time: function () { return simTime; }
+    }
+};
+
+})();</script>
+    <script>// Everything is wrapped in one function so no variable leaks into the global space.
+(function () {
+  // C is this sim's config (title, subject). S is the sim's own code.
+  // Both are created by the sim's files, which load before this one.
+  var C = window.SKUU_CONFIG;
+  var S = window.SKUU_SIM;
+  var lang = 'en'; // English is the default language
+
+  // Parameters chosen from outside the sim, for example by an experiment in the mobile app.
+  // 1. The app sets window.SKUU_PARAMS before the page loads. If it exists, we use it.
+  // 2. Otherwise we read the address, for example density.html?material=iron&locked=1
+  //    (handy for testing in a browser, or for a link on a website).
+  // The shell only reads them. Each sim checks its own values, because only the sim
+  // knows which materials or ranges make sense.
+  function readParams() {
+    if (window.SKUU_PARAMS && typeof window.SKUU_PARAMS === 'object') return window.SKUU_PARAMS;
+    var params = {};
+    var query = window.location.search.replace(/^\?/, '');
+    if (!query) return params;
+    query.split('&').forEach(function (pair) {
+      var parts = pair.split('=');
+      var key = decodeURIComponent(parts[0] || '');
+      if (key) params[key] = decodeURIComponent((parts[1] || '').replace(/\+/g, ' '));
+    });
+    return params;
+  }
+  var params = readParams();
+  if (params.lang === 'en' || params.lang === 'fr') lang = params.lang;
+
+  // The shell's own words, in both languages. The sim supplies its own words separately.
+  var UI = {
+    en: {
+      controls: 'Controls',
+      instructions: 'Instructions',
+      panelTip: 'Show or hide the side panel',
+      restore: 'Restore defaults',
+      restoreTip: 'Reset the simulation to its starting state',
+      language: 'Language',
+      soundTip: 'Sound effects on or off',
+      canvasLabel: 'Simulation canvas',
+      stepLabel: 'Current step',
+      footer: 'Skuulabs'
+    },
+    fr: {
+      controls: 'Commandes',
+      instructions: 'Consignes',
+      panelTip: 'Afficher ou masquer le panneau latéral',
+      restore: 'Rétablir les valeurs par défaut',
+      restoreTip: 'Remettre la simulation à son état initial',
+      language: 'Langue',
+      soundTip: 'Activer ou couper les effets sonores',
+      canvasLabel: 'Zone de simulation',
+      stepLabel: 'Étape en cours',
+      footer: 'Skuulabs'
+    }
+  };
+
+  // Small shortcuts for finding elements on the page
+  function $(sel) { return document.querySelector(sel); }
+  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  var canvas = $('#canvas');
+  var ctx = canvas.getContext('2d'); // the 2D drawing tool for the canvas
+
+  // Look up a word by its key. Try the shell's dictionary first, then the sim's,
+  // and if neither has it, show the key itself so a missing translation is easy to spot.
+  function t(key) {
+    if (UI[lang][key]) return UI[lang][key];
+    var strings = S && S.strings && S.strings[lang];
+    return (strings && strings[key]) || key;
+  }
+
+  // Resize the canvas to its container and ask the sim to draw.
+  // On sharp screens (dpr above 1) the canvas gets more pixels than its CSS size,
+  // otherwise drawings look blurry. setTransform scales our drawing back to match.
+  var lastSize = '';
+  function draw() {
+    var rect = canvas.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    // Only resize the canvas when its size really changed. Resizing wipes it and is slow,
+    // and while an object is being dragged we draw many times a second.
+    var size = rect.width + 'x' + rect.height + '@' + dpr;
+    if (size !== lastSize) {
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      lastSize = size;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, rect.width, rect.height);   // start each frame from a clean canvas
+    // The sim draws using the width and height we give it, and the lookup function t
+    if (S && S.draw) S.draw(ctx, rect.width, rect.height, t);
+  }
+
+  // Update everything the learner can see or hear to the current language.
+  // No reload needed: we just rewrite the text in place.
+  function applyLanguage() {
+    document.documentElement.lang = lang;   // tells browsers and screen readers the language
+    document.title = C.title[lang];         // the browser tab title
+    $('#sim-title').textContent = C.title[lang];
+    $('#sim-subject').textContent = C.subject[lang];
+
+    // Every element marked data-i18n gets its text from the dictionary
+    all('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    // Every element marked data-i18n-tip gets a tooltip and an accessible label
+    all('[data-i18n-tip]').forEach(function (el) {
+      var text = t(el.getAttribute('data-i18n-tip'));
+      el.title = text;
+      el.setAttribute('aria-label', text);
+    });
+    // The language buttons: mark the active one and set their tooltips
+    all('[data-lang]').forEach(function (btn) {
+      var code = btn.getAttribute('data-lang');
+      var tip = btn.getAttribute('data-tip-' + lang);
+      btn.setAttribute('aria-pressed', String(code === lang));
+      btn.title = tip;
+      btn.setAttribute('aria-label', tip);
+    });
+
+    // Let the sim update any words of its own, then redraw the canvas
+    if (S && S.onLang) S.onLang(lang, t);
+    draw();
+  }
+
+  // Clicking EN or FR changes the language and updates everything
+  all('[data-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      lang = btn.getAttribute('data-lang');
+      applyLanguage();
+    });
+  });
+
+  // Sound on/off. The sound helper remembers the choice for every sim.
+  var sound = window.SKUU_LAB && window.SKUU_LAB.sound;
+  var soundButton = $('#sound');
+  if (sound) {
+    soundButton.setAttribute('aria-pressed', String(sound.isEnabled()));
+    soundButton.addEventListener('click', function () {
+      sound.setEnabled(!sound.isEnabled());
+      soundButton.setAttribute('aria-pressed', String(sound.isEnabled()));
+    });
+  } else {
+    soundButton.hidden = true;
+  }
+
+  // The side panel folds away like a sidebar, so the bench can take the whole width.
+  // ?panel=closed (or SKUU_PARAMS.panel) starts it closed, for an experiment page that
+  // gives its own instructions around the sim.
+  var app = $('.app');
+  var panelButton = $('#panel-toggle');
+  function setPanel(open) {
+    app.classList.toggle('panel-closed', !open);
+    $('#panel').hidden = !open;
+    panelButton.setAttribute('aria-pressed', String(open));
+    draw();
+  }
+  panelButton.addEventListener('click', function () {
+    setPanel(panelButton.getAttribute('aria-pressed') !== 'true');
+  });
+
+  // Restore defaults: ask the sim to reset itself, then redraw
+  $('#restore').addEventListener('click', function () {
+    if (S && S.reset) S.reset();
+    draw();
+  });
+
+  // Give the sim what it needs to start: the canvas, a redraw function,
+  // the empty controls area to fill with its own controls, the step card (for sims that
+  // guide the learner step by step; it stays hidden unless the sim fills it), the word
+  // lookup, and the parameters from outside
+  // The instructions box is closed at first: the sim puts its task, hints and explanations
+  // there, so the controls and the results are what the learner sees first.
+  var instructions = $('#instructions-body');
+  if (S && S.init) S.init({ canvas: canvas, redraw: draw, controls: $('#controls'), step: $('#step'), instructions: instructions, t: t, params: params });
+  $('#instructions').hidden = !instructions.children.length;
+  if (params.panel === 'closed') setPanel(false);
+
+  // Redraw whenever the canvas changes size (window resize, phone rotation).
+  // Older browsers without ResizeObserver fall back to the window resize event.
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(canvas);
+  else window.addEventListener('resize', draw);
+
+  // Start up: apply the language (English unless the parameters chose French),
+  // which also draws for the first time
+  applyLanguage();
+})();</script>
+</body>
+
+</html>
